@@ -24,21 +24,37 @@
     </div>
 
     <section class="bloco">
-      <div class="largura colunas meio">
+      <div class="largura colunas">
         <div>
           <h2>O que é o Hexagonix</h2>
           <p class="lead">Um sistema operacional completo, do carregador de inicialização aos aplicativos, escrito à mão em Assembly.</p>
           <p>Ele roda sobre o Hexagon, um kernel monolítico simples e leve, com multitarefa preemptiva, sistema de arquivos virtual, usuários e permissões. Junto com ele vêm o carregador HBoot, shells, utilitários no estilo Unix, aplicativos com interface gráfica e as bibliotecas usadas para escrever todos eles.</p>
           <p>A arquitetura se inspira no Version 7 UNIX, sem buscar compatibilidade com ele. O objetivo não é um sistema de produção, e sim um sistema simples e bem documentado, que sirva para estudar como um sistema operacional funciona por dentro. <a href="about.html">Mais sobre o projeto</a>.</p>
         </div>
-        <table>
-          <tr><th>Arquitetura</th><td>x86, 32 bits</td></tr>
-          <tr><th>Linguagem</th><td>Assembly</td></tr>
-          <tr><th>Kernel</th><td>Hexagon</td></tr>
-          <tr><th>Processador</th><td>Pentium III ou mais recente</td></tr>
-          <tr><th>Memória</th><td>32 MB</td></tr>
-          <tr><th>Licença</th><td>BSD-3-Clause</td></tr>
-        </table>
+        <aside class="lateral">
+          <section>
+            <h2>versão atual</h2>
+            <p class="versao-atual">{{ultimo_nome}}</p>
+            <p>Lançado em {{ultimo_data}}.<br>
+            <a href="https://github.com/hexagonix/hexagonix/releases/latest">Baixar</a> · <a href="releases.html#{{ultimo_ancora}}">O que mudou</a></p>
+          </section>
+          <section>
+            <h2>requisitos</h2>
+            <ul>
+              <li>Pentium III ou mais recente</li>
+              <li>32 MB de memória</li>
+              <li>BIOS ou modo legado do UEFI</li>
+            </ul>
+          </section>
+          <section>
+            <h2>projeto</h2>
+            <ul>
+              <li><a href="https://github.com/hexagonix/src">Código-fonte</a></li>
+              <li><a href="https://github.com/hexagonix/Doc">Documentação</a></li>
+              <li><a href="https://github.com/hexagonix/Distro/issues">Reportar um erro</a></li>
+            </ul>
+          </section>
+        </aside>
       </div>
     </section>
 
