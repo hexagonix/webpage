@@ -358,10 +358,18 @@ def gerar_lancamentos(doc, idioma):
     # Versão mais recente, para a página inicial
     atual, atual_pt = rel[0].filhos[0], rel_pt[0].filhos[0]
     meta, _ = metadados(atual_pt)
+    # Os itens de primeiro nível do changelog são os componentes que mudaram
+    componentes = [re.sub(r":\s*$", "", m.group(1)) for linha in metadados(atual)[1]
+                   if (m := re.match(r"^[-*] (.+)$", linha))]
+    # O primeiro parágrafo do anúncio resume a versão
+    resumo = next((l.strip() for l in metadados(atual)[1]
+                   if l.strip() and not re.match(r"^\s*([-*>]|\*\*)", l)), "")
     ultimo = {
         "nome": atual.titulo,
+        "resumo": inline(re.sub(r"\s*(Veja abaixo|See below).*$", "", resumo)),
         "data": formatar_data(meta["data"], idioma) if "data" in meta else "",
         "ancora": ancora(atual.titulo),
+        "componentes": "\n".join(f"<li>{inline(c)}</li>" for c in componentes),
     }
     return paginas, ultimo
 
@@ -473,6 +481,8 @@ def gerar(doc):
             "ultimo_nome": html.escape(ultimo["nome"]),
             "ultimo_data": ultimo["data"],
             "ultimo_ancora": ultimo["ancora"],
+            "ultimo_componentes": ultimo["componentes"],
+            "ultimo_resumo": ultimo["resumo"],
         }
 
         for arquivo, textos in PAGINAS.items():

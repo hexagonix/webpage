@@ -16,7 +16,7 @@
         </table>
       </div>
 
-      <section class="item">
+      <section class="item painel">
         <img src="{{root}}assets/illustrations/cpu.svg" alt="" width="150" height="120">
         <div class="texto">
           <h2>Processador</h2>
@@ -24,7 +24,7 @@
         </div>
       </section>
 
-      <section class="item">
+      <section class="item painel">
         <img src="{{root}}assets/illustrations/tasks.svg" alt="" width="150" height="120">
         <div class="texto">
           <h2>Processos e multitarefa</h2>
@@ -33,16 +33,16 @@
         </div>
       </section>
 
-      <section class="item">
+      <section class="item painel">
         <img src="{{root}}assets/illustrations/ram.svg" alt="" width="150" height="120">
         <div class="texto">
           <h2>Memória</h2>
-          <p>O sistema precisa de 32 MB. Os primeiros 16 MB ficam com o kernel, e o restante vai para os aplicativos, utilitários e arquivos abertos. Quando há mais memória, o que sobra é reservado para os processos do usuário.</p>
+          <p>O sistema roda com 32 MB de memória, o que permite usá-lo em máquinas bem antigas.</p>
           <p>As estruturas de cada processo são alocadas dinamicamente pelo kernel, com <code>malloc()</code> e <code>free()</code> seguros sob preempção.</p>
         </div>
       </section>
 
-      <section class="item">
+      <section class="item painel">
         <img src="{{root}}assets/illustrations/disk.svg" alt="" width="150" height="120">
         <div class="texto">
           <h2>Discos e arquivos</h2>
@@ -51,7 +51,7 @@
         </div>
       </section>
 
-      <section class="item">
+      <section class="item painel">
         <img src="{{root}}assets/illustrations/monitor.svg" alt="" width="150" height="120">
         <div class="texto">
           <h2>Vídeo</h2>
@@ -59,7 +59,7 @@
         </div>
       </section>
 
-      <section class="item">
+      <section class="item painel">
         <img src="{{root}}assets/illustrations/keyboard.svg" alt="" width="150" height="120">
         <div class="texto">
           <h2>Terminais e entrada</h2>
@@ -67,7 +67,7 @@
         </div>
       </section>
 
-      <section class="item">
+      <section class="item painel">
         <img src="{{root}}assets/illustrations/ports.svg" alt="" width="150" height="120">
         <div class="texto">
           <h2>Portas seriais e paralelas</h2>
@@ -75,13 +75,21 @@
         </div>
       </section>
 
-      <div class="texto">
-        <h2>Usuários</h2>
-        <p>O login usa uma base de usuários com senhas protegidas por hash. O usuário <code>root</code> tem identificador 0, e os demais recebem identificadores a partir de 1. Os utilitários <code>adduser</code>, <code>deluser</code>, <code>passwd</code> e <code>su</code> cuidam das contas.</p>
+      <section class="item painel">
+        <img src="{{root}}assets/illustrations/users.svg" alt="" width="150" height="120">
+        <div class="texto">
+          <h2>Usuários</h2>
+          <p>O login usa uma base de usuários com senhas protegidas por hash. O usuário <code>root</code> tem identificador 0, e os demais recebem identificadores a partir de 1. Os utilitários <code>adduser</code>, <code>deluser</code>, <code>passwd</code> e <code>su</code> cuidam das contas.</p>
+        </div>
+      </section>
 
-        <h2>Programas</h2>
-        <p>Os programas usam o formato executável HAPP e falam com o kernel por uma chamada de sistema. O <code>init</code> inicia e monitora serviços a partir de <code>/etc/rc</code>, e os shells executam scripts, buscam programas pelo <code>PATH</code> e colocam processos em segundo plano com <code>&amp;</code>.</p>
-        <p>O sistema é self-hosting: o fasmX, port do flat assembler usado para construir o Hexagonix, roda sobre ele. Dá para escrever e montar aplicativos dentro do próprio sistema, inclusive com a IDE Lyoko.</p>
-      </div>
+      <section class="item painel">
+        <img src="{{root}}assets/illustrations/programs.svg" alt="" width="150" height="120">
+        <div class="texto">
+          <h2>Programas</h2>
+          <p>Os programas usam o formato executável HAPP e falam com o kernel por uma chamada de sistema. O <code>init</code> inicia e monitora serviços a partir de <code>/etc/rc</code>, e os shells executam scripts, buscam programas pelo <code>PATH</code> e colocam processos em segundo plano com <code>&amp;</code>.</p>
+          <p>O sistema é self-hosting: o fasmX, port do flat assembler usado para construir o Hexagonix, roda sobre ele. Dá para escrever e montar aplicativos dentro do próprio sistema, inclusive com a IDE Lyoko.</p>
+        </div>
+      </section>
     </div>
   </main>

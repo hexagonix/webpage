@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M40 22h50l18 18v84H40z" fill="#0A1024" stroke="#8E9AC0" stroke-width="3"/>
+  <path d="M90 22v18h18" stroke="#8E9AC0" stroke-width="3"/>
+  <path d="M52 56h40M52 70h30M52 84h40M52 98h22" stroke="#8E9AC0" stroke-width="3"/>
+  <path d="M116 80h14M125 75l5 5-5 5" stroke="#FF8A1F" stroke-width="3"/>
+  <path d="M138 52h28l12 12v76h-40z" fill="#111A38" stroke="#FF8A1F" stroke-width="4"/>
+  <path d="M166 52v12h12" stroke="#FF8A1F" stroke-width="4"/>
+  <path d="M148 92l9 8-9 8" stroke="#FF8A1F" stroke-width="3.5"/>
+  <path d="M160 112h10" stroke="#FF8A1F" stroke-width="3.5"/>
+  <text x="158" y="80" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#FF8A1F">HAPP</text>
+</svg>

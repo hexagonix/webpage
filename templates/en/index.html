@@ -4,48 +4,140 @@
       <div>
         <h1>Hexagon<span class="ix">ix</span></h1>
         <p class="prompt">root@Hexagonix:~#<span class="cursor" aria-hidden="true"></span></p>
+        <p class="chamada">A 32-bit Unix-like operating system, written from scratch in x86 Assembly for the PC architecture.</p>
+        <div class="botoes">
+          <a class="botao cheio" href="download.html">Download {{ultimo_nome}}</a>
+          <a class="botao vazio" href="https://github.com/hexagonix/Doc">Documentation</a>
+        </div>
       </div>
     </div>
   </div>
 
   <main id="conteudo">
-    <div class="largura colunas">
-      <div>
-        <p class="lead">Hexagonix is a 32-bit Unix-like operating system, written from scratch in x86 Assembly for the PC architecture.</p>
-        <p>It runs on Hexagon, a simple and lightweight monolithic kernel with preemptive multitasking, a virtual file system, users and permissions. The system includes the HBoot boot loader, shells, Unix-style utilities, graphical applications and the libraries used to write all of them. Everything is released under the BSD-3-Clause license.</p>
-        <p>The project is not meant to be a production system. The goal is a simple, well documented system with interfaces that are easy to follow, useful for learning how an operating system works on the inside.</p>
-
-        <figure>
-          <img class="pixel" src="{{root}}assets/img/screens/screen-04.png" alt="The Hexagonix shell listing files and running cowsay" width="800" height="600">
-          <figcaption>The default shell in Hexagonix 1.0. More pictures in the <a href="gallery.html">gallery</a>.</figcaption>
-        </figure>
-
-        <p>The history and components of the system are described in <a href="about.html">About</a>. Technical details are in <a href="features.html">Features</a>, and the steps to run it are in <a href="download.html">Download</a>.</p>
+    <div class="largura">
+      <div class="faixa">
+        <a href="gallery.html#f1"><img class="pixel" src="{{root}}assets/img/screens/screen-01.png" alt="Hexagon booting up to the login prompt" width="800" height="600"></a>
+        <a href="gallery.html#f4"><img class="pixel" src="{{root}}assets/img/screens/screen-04.png" alt="The shell with ls and cowsay" width="800" height="600"></a>
+        <a href="gallery.html#f8"><img class="pixel" src="{{root}}assets/img/screens/screen-08.png" alt="The Lyoko IDE" width="800" height="600"></a>
       </div>
-
-      <aside class="lateral">
-        <section>
-          <h2>current release</h2>
-          <p class="versao-atual">{{ultimo_nome}}</p>
-          <p>Released on {{ultimo_data}}.<br>
-          <a href="https://github.com/hexagonix/hexagonix/releases/latest">Download</a> · <a href="releases.html#{{ultimo_ancora}}">What changed</a></p>
-        </section>
-        <section>
-          <h2>requirements</h2>
-          <ul>
-            <li>Pentium III or newer</li>
-            <li>32 MB of memory</li>
-            <li>BIOS or UEFI legacy mode</li>
-          </ul>
-        </section>
-        <section>
-          <h2>project</h2>
-          <ul>
-            <li><a href="https://github.com/hexagonix/src">Source code</a></li>
-            <li><a href="https://github.com/hexagonix/Doc">Documentation</a></li>
-            <li><a href="https://github.com/hexagonix/Distro/issues">Report a bug</a></li>
-          </ul>
-        </section>
-      </aside>
+      <p>Boot, the default shell and the Lyoko IDE in Hexagonix 1.0. More screens in the <a href="gallery.html">gallery</a>.</p>
     </div>
+
+    <section class="bloco">
+      <div class="largura colunas meio">
+        <div>
+          <h2>What is Hexagonix</h2>
+          <p class="lead">A complete operating system, from the boot loader to the applications, written by hand in Assembly.</p>
+          <p>It runs on Hexagon, a simple and lightweight monolithic kernel with preemptive multitasking, a virtual file system, users and permissions. Alongside it come the HBoot boot loader, shells, Unix-style utilities, graphical applications and the libraries used to write all of them.</p>
+          <p>The architecture is inspired by Version 7 UNIX, without pursuing compatibility with it. The goal is not a production system, but a simple and well documented one, useful for learning how an operating system works on the inside. <a href="about.html">More about the project</a>.</p>
+        </div>
+        <div class="hx-terminal">
+          <div class="barra"><span>tty0</span><span>Hexagonix 1.0</span></div>
+<pre>Hexagonix 1.0 (tty0)
+
+Login: root
+Password:
+
+Welcome to Hexagonix 1.0 (Dormin)
+Hexagonix is licenced under BSD-3-Clause and comes with no warranty.
+
+<span class="p">root@Hexagonix#</span> <span class="cursor"></span></pre>
+          <div class="comandos" hidden><span>Try it:</span>
+            <button type="button" data-comando="uname -a" data-alvo="uname" aria-pressed="false" hidden>uname -a</button>
+            <button type="button" data-comando="ls" data-alvo="ls" aria-pressed="false" hidden>ls</button>
+            <button type="button" data-comando="ps" data-alvo="ps" aria-pressed="false" hidden>ps</button>
+            <button type="button" data-comando="cowsay &quot;Welcome to Hexagonix 1.0!&quot;" data-alvo="cowsay" aria-pressed="false" hidden>cowsay</button>
+          </div>
+<template data-saida="uname">Hexagonix Dormin-PC Hexagon 1.7 (build 15/08/2026 21:55:03 GMT) i386 Hexagonix
+</template>
+<template data-saida="ls"><span class="d">BIN</span>        <span class="d">SBIN</span>       <span class="d">ETC</span>        <span class="d">HOME</span>       <span class="d">USR</span>        <span class="d">LIB</span>
+<span class="f">GAPP.ASM</span>   <span class="f">TAPP.ASM</span>   <span class="x">HBOOT</span>      <span class="x">HEXAGON</span>    <span class="x">LICENSE</span>
+</template>
+<template data-saida="ps">PID   NAME          STATUS    PARENT
+0     idle          IDLE      KERNEL
+1     /sbin/init    SLEEPING  KERNEL
+2     /bin/clock    SLEEPING  1
+3     /sbin/login   BLOCKED   1
+5     /bin/sh       BLOCKED   3
+13    /sbin/ps      RUNNING   5
+</template>
+<template data-saida="cowsay">-----------------------------
+|                           |
+| Welcome to Hexagonix 1.0! |
+|                           |
+-----------------------------
+   \
+    \   ^__^
+     \  (oo)\_______
+        (__)\       )\/\
+             ||----w |
+             ||     ||
+</template>
+          <p class="legenda">Real output from Hexagonix 1.0.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloco">
+      <div class="largura">
+        <h2>Highlights</h2>
+        <div class="destaques">
+          <div>
+            <img src="{{root}}assets/illustrations/tasks.svg" alt="" width="110" height="88">
+            <h3>Preemptive multitasking</h3>
+            <p>Round-robin scheduler, a stack for each process and PIDs that are never reused.</p>
+          </div>
+          <div>
+            <img src="{{root}}assets/illustrations/disk.svg" alt="" width="110" height="88">
+            <h3>Files and directories</h3>
+            <p>A virtual file system, FAT16B with read and write support and Unix-style paths.</p>
+          </div>
+          <div>
+            <img src="{{root}}assets/illustrations/monitor.svg" alt="" width="110" height="88">
+            <h3>Graphics and terminals</h3>
+            <p>VESA VBE in several resolutions, text mode, replaceable fonts and virtual terminals.</p>
+          </div>
+          <div>
+            <img src="{{root}}assets/illustrations/cpu.svg" alt="" width="110" height="88">
+            <h3>Self-hosting</h3>
+            <p>fasmX, which builds Hexagonix itself, runs inside the system.</p>
+          </div>
+        </div>
+        <p class="mais"><a href="features.html">All features</a></p>
+      </div>
+    </section>
+
+    <section class="bloco">
+      <div class="largura">
+        <h2>From boot to shell</h2>
+        <ol class="cadeia">
+          <li><strong>Saturno</strong><span>1st stage</span>Takes control from the BIOS and finds HBoot on the FAT16 volume.</li>
+          <li><strong>HBoot</strong><span>2nd stage</span>Checks disks and memory and loads the kernel. With <kbd>F8</kbd>, it takes parameters and modules.</li>
+          <li><strong>Hexagon</strong><span>kernel</span>Brings up the devices, mounts the volume and runs <code>init</code>.</li>
+          <li><strong>init</strong><span>userland</span>Reads <code>/etc/rc</code>, starts the services and opens <code>login</code> on each terminal.</li>
+        </ol>
+        <p class="mais"><a href="about.html">Meet each component</a></p>
+      </div>
+    </section>
+
+    <section class="bloco">
+      <div class="largura colunas meio">
+        <div>
+          <h2>{{ultimo_nome}}</h2>
+          <p>Released on {{ultimo_data}}. {{ultimo_resumo}}</p>
+          <p>Components updated in this release:</p>
+          <ul class="componentes">
+{{ultimo_componentes}}
+          </ul>
+          <p class="mais"><a href="releases.html#{{ultimo_ancora}}">Full changelog</a> · <a href="discontinued.html">Older releases</a></p>
+        </div>
+        <div>
+          <h2>Get started</h2>
+          <p>Download <code>hexagonix.img</code> from the <a href="https://github.com/hexagonix/hexagonix/releases/latest">releases page</a> and boot it in QEMU:</p>
+<pre><code><span class="p">$</span> qemu-system-i386 -hda hexagonix.img -m 32</code></pre>
+          <p>Log in as <code>root</code> with password <code>root</code>. For VirtualBox or a real machine, see <a href="download.html">Download</a>.</p>
+        </div>
+      </div>
+    </section>
   </main>
+  <script src="{{root}}assets/js/terminal.js" defer></script>
