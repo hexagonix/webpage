@@ -928,89 +928,6 @@ details.versao .selos a {
   }
 }
 
-/* Terminal interativo da página inicial */
-
-.hx-terminal {
-  background: #070B1A;
-  border: 1px solid var(--linha);
-  border-radius: 6px;
-  overflow: hidden;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-}
-
-.hx-terminal .barra {
-  display: flex;
-  justify-content: space-between;
-  padding: 8px 14px;
-  background: var(--fundo-3);
-  border-bottom: 1px solid var(--linha);
-  font: 12.5px var(--mono);
-  color: var(--apagado);
-}
-
-.hx-terminal pre {
-  margin: 0;
-  border: 0;
-  border-radius: 0;
-  height: 330px;
-  overflow: auto;
-  font-size: 13px;
-  line-height: 1.55;
-  color: #D9CFB0;
-  background: transparent;
-}
-
-.hx-terminal .cursor {
-  height: 0.9em;
-  width: 0.55em;
-  vertical-align: -0.12em;
-}
-
-.hx-terminal .d {
-  color: #7C93FF;
-}
-
-.hx-terminal .f {
-  color: #FF6B5E;
-}
-
-.hx-terminal .x {
-  color: #7CC47C;
-}
-
-.comandos {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 14px;
-  border-top: 1px solid var(--linha);
-  font-size: 14px;
-  color: var(--apagado);
-}
-
-.comandos button {
-  font: 13px var(--mono);
-  color: var(--texto);
-  background: var(--fundo-3);
-  border: 1px solid var(--linha);
-  border-radius: 3px;
-  padding: 4px 10px;
-  cursor: pointer;
-}
-
-.comandos button:hover,
-.comandos button[aria-pressed="true"] {
-  border-color: var(--laranja);
-  color: var(--laranja);
-}
-
-.hx-terminal .legenda {
-  margin: 0;
-  padding: 0 14px 10px;
-  font-size: 13px;
-  color: var(--apagado);
-}
 
 /* Características com painel ilustrado, alternando de lado */
 
@@ -1047,10 +964,6 @@ details.versao .selos a {
     width: 180px;
   }
 
-  .hx-terminal pre {
-    height: 280px;
-    font-size: 11.5px;
-  }
 }
 
 /* Blocos da página inicial com duas colunas largas */

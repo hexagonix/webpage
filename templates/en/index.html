@@ -31,50 +31,14 @@
           <p>It runs on Hexagon, a simple and lightweight monolithic kernel with preemptive multitasking, a virtual file system, users and permissions. Alongside it come the HBoot boot loader, shells, Unix-style utilities, graphical applications and the libraries used to write all of them.</p>
           <p>The architecture is inspired by Version 7 UNIX, without pursuing compatibility with it. The goal is not a production system, but a simple and well documented one, useful for learning how an operating system works on the inside. <a href="about.html">More about the project</a>.</p>
         </div>
-        <div class="hx-terminal">
-          <div class="barra"><span>tty0</span><span>Hexagonix 1.0</span></div>
-<pre>Hexagonix 1.0 (tty0)
-
-Login: root
-Password:
-
-Welcome to Hexagonix 1.0 (Dormin)
-Hexagonix is licenced under BSD-3-Clause and comes with no warranty.
-
-<span class="p">root@Hexagonix#</span> <span class="cursor"></span></pre>
-          <div class="comandos" hidden><span>Try it:</span>
-            <button type="button" data-comando="uname -a" data-alvo="uname" aria-pressed="false" hidden>uname -a</button>
-            <button type="button" data-comando="ls" data-alvo="ls" aria-pressed="false" hidden>ls</button>
-            <button type="button" data-comando="ps" data-alvo="ps" aria-pressed="false" hidden>ps</button>
-            <button type="button" data-comando="cowsay &quot;Welcome to Hexagonix 1.0!&quot;" data-alvo="cowsay" aria-pressed="false" hidden>cowsay</button>
-          </div>
-<template data-saida="uname">Hexagonix Dormin-PC Hexagon 1.7 (build 15/08/2026 21:55:03 GMT) i386 Hexagonix
-</template>
-<template data-saida="ls"><span class="d">BIN</span>        <span class="d">SBIN</span>       <span class="d">ETC</span>        <span class="d">HOME</span>       <span class="d">USR</span>        <span class="d">LIB</span>
-<span class="f">GAPP.ASM</span>   <span class="f">TAPP.ASM</span>   <span class="x">HBOOT</span>      <span class="x">HEXAGON</span>    <span class="x">LICENSE</span>
-</template>
-<template data-saida="ps">PID   NAME          STATUS    PARENT
-0     idle          IDLE      KERNEL
-1     /sbin/init    SLEEPING  KERNEL
-2     /bin/clock    SLEEPING  1
-3     /sbin/login   BLOCKED   1
-5     /bin/sh       BLOCKED   3
-13    /sbin/ps      RUNNING   5
-</template>
-<template data-saida="cowsay">-----------------------------
-|                           |
-| Welcome to Hexagonix 1.0! |
-|                           |
------------------------------
-   \
-    \   ^__^
-     \  (oo)\_______
-        (__)\       )\/\
-             ||----w |
-             ||     ||
-</template>
-          <p class="legenda">Real output from Hexagonix 1.0.</p>
-        </div>
+        <table>
+          <tr><th>Architecture</th><td>x86, 32-bit</td></tr>
+          <tr><th>Language</th><td>Assembly</td></tr>
+          <tr><th>Kernel</th><td>Hexagon</td></tr>
+          <tr><th>Processor</th><td>Pentium III or newer</td></tr>
+          <tr><th>Memory</th><td>32 MB</td></tr>
+          <tr><th>License</th><td>BSD-3-Clause</td></tr>
+        </table>
       </div>
     </section>
 
@@ -188,4 +152,3 @@ Hexagonix is licenced under BSD-3-Clause and comes with no warranty.
       </div>
     </section>
   </main>
-  <script src="{{root}}assets/js/terminal.js" defer></script>
