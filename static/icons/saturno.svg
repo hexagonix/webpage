@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="#FF8A1F" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="60" cy="62" rx="50" ry="14" transform="rotate(-18 60 62)" stroke-width="3.5"/>
+  <circle cx="60" cy="62" r="26" fill="#0D1530" stroke-width="6"/>
+  <path d="M35 70 A26 26 0 0 0 85 54" stroke="none"/>
+  <clipPath id="sat-frente"><rect x="0" y="62" width="120" height="58"/></clipPath>
+  <g clip-path="url(#sat-frente)">
+    <ellipse cx="60" cy="62" rx="50" ry="14" transform="rotate(-18 60 62)" stroke="#0D1530" stroke-width="9"/>
+    <ellipse cx="60" cy="62" rx="50" ry="14" transform="rotate(-18 60 62)" stroke-width="3.5"/>
+  </g>
+  <path d="M60 50v12" stroke-width="5"/>
+  <path d="M52 53a12 12 0 1 0 16 0" stroke-width="5"/>
+</svg>

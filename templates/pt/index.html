@@ -93,14 +93,14 @@
         <p>Do carregador de inicialização aos aplicativos, cada parte do sistema tem o seu repositório.</p>
         <div class="camadas">
           <article class="camada">
-            <div class="nivel">1º estágio<strong>Saturno</strong></div>
+            <div class="nivel">1º estágio<strong>Saturno</strong><img src="{{root}}assets/icons/saturno.svg" alt="" width="60" height="60"></div>
             <div>
               <p>Recebe o controle do BIOS e procura no volume o segundo estágio de inicialização, usando um driver próprio de leitura de FAT16.</p>
               <a class="repo" href="https://github.com/hexagonix/Saturno">hexagonix/Saturno</a>
             </div>
           </article>
           <article class="camada">
-            <div class="nivel">2º estágio<strong>HBoot</strong></div>
+            <div class="nivel">2º estágio<strong>HBoot</strong><img src="{{root}}assets/icons/hboot.svg" alt="" width="60" height="60"></div>
             <div>
               <p>Prepara o ambiente para o kernel. Verifica as unidades de disco disponíveis e a quantidade de memória, emite o tom de inicialização e carrega o Hexagon.</p>
               <p>Pressionando <kbd>F8</kbd> nos primeiros segundos, é possível passar parâmetros ao kernel, carregar módulos no formato HBoot ou iniciar outro sistema presente no volume.</p>
@@ -116,7 +116,7 @@
             </div>
           </article>
           <article class="camada">
-            <div class="nivel">ambiente Unix<strong>Utilitários</strong></div>
+            <div class="nivel">ambiente Unix<strong>Utilitários</strong><img src="{{root}}assets/icons/utilitarios.svg" alt="" width="60" height="60"></div>
             <div>
               <p>Os utilitários base do sistema, com uso e sintaxe parecidos com os do Unix, incluindo a inicialização do ambiente de usuário e o login.</p>
               <ul class="etiquetas">
@@ -127,7 +127,7 @@
             </div>
           </article>
           <article class="camada">
-            <div class="nivel">ambiente gráfico<strong>Andromeda</strong></div>
+            <div class="nivel">ambiente gráfico<strong>Andromeda</strong><img src="{{root}}assets/icons/andromeda.svg" alt="" width="60" height="60"></div>
             <div>
               <p>Aplicativos que vão além da filosofia Unix, construídos sobre a mesma base.</p>
               <ul class="etiquetas">
@@ -137,7 +137,7 @@
             </div>
           </article>
           <article class="camada">
-            <div class="nivel">desenvolvimento<strong>Bibliotecas e fontes</strong></div>
+            <div class="nivel">desenvolvimento<strong>Bibliotecas e fontes</strong><img src="{{root}}assets/icons/lib.svg" alt="" width="60" height="60"></div>
             <div>
               <p>A libasm reúne as funções usadas pelos aplicativos para exibir texto, fazer cálculos, abrir arquivos e dispositivos e desenhar interfaces. As fontes gráficas do sistema são bitmaps escritos em Assembly.</p>
               <a class="repo" href="https://github.com/hexagonix/lib">hexagonix/lib</a> · <a class="repo" href="https://github.com/hexagonix/xfnt">hexagonix/xfnt</a>

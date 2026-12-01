@@ -93,14 +93,14 @@
         <p>From the boot loader to the applications, each part of the system has its own repository.</p>
         <div class="camadas">
           <article class="camada">
-            <div class="nivel">1st stage<strong>Saturno</strong></div>
+            <div class="nivel">1st stage<strong>Saturno</strong><img src="{{root}}assets/icons/saturno.svg" alt="" width="60" height="60"></div>
             <div>
               <p>Takes control from the BIOS and looks for the second boot stage on the volume, using its own FAT16 read driver.</p>
               <a class="repo" href="https://github.com/hexagonix/Saturno">hexagonix/Saturno</a>
             </div>
           </article>
           <article class="camada">
-            <div class="nivel">2nd stage<strong>HBoot</strong></div>
+            <div class="nivel">2nd stage<strong>HBoot</strong><img src="{{root}}assets/icons/hboot.svg" alt="" width="60" height="60"></div>
             <div>
               <p>Prepares the environment for the kernel. It checks the available disk drives and the amount of memory, plays the boot tone and loads Hexagon.</p>
               <p>Pressing <kbd>F8</kbd> in the first seconds lets you pass parameters to the kernel, load modules in the HBoot format or start another system found on the volume.</p>
@@ -116,7 +116,7 @@
             </div>
           </article>
           <article class="camada">
-            <div class="nivel">Unix userland<strong>Utilities</strong></div>
+            <div class="nivel">Unix userland<strong>Utilities</strong><img src="{{root}}assets/icons/utilitarios.svg" alt="" width="60" height="60"></div>
             <div>
               <p>The base utilities of the system, with usage and syntax close to Unix, including userland startup and login.</p>
               <ul class="etiquetas">
@@ -127,7 +127,7 @@
             </div>
           </article>
           <article class="camada">
-            <div class="nivel">graphical userland<strong>Andromeda</strong></div>
+            <div class="nivel">graphical userland<strong>Andromeda</strong><img src="{{root}}assets/icons/andromeda.svg" alt="" width="60" height="60"></div>
             <div>
               <p>Applications that go beyond the Unix philosophy, built on the same base.</p>
               <ul class="etiquetas">
@@ -137,7 +137,7 @@
             </div>
           </article>
           <article class="camada">
-            <div class="nivel">development<strong>Libraries and fonts</strong></div>
+            <div class="nivel">development<strong>Libraries and fonts</strong><img src="{{root}}assets/icons/lib.svg" alt="" width="60" height="60"></div>
             <div>
               <p>libasm gathers the functions applications use to print text, do math, open files and devices and draw interfaces. The graphical fonts of the system are bitmaps written in Assembly.</p>
               <a class="repo" href="https://github.com/hexagonix/lib">hexagonix/lib</a> · <a class="repo" href="https://github.com/hexagonix/xfnt">hexagonix/xfnt</a>
