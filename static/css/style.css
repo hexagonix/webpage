@@ -1070,3 +1070,7 @@ details.versao .selos a {
     grid-template-columns: 1fr;
   }
 }
+
+.cadeia.sobre {
+  margin: 8px 0 24px;
+}

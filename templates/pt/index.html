@@ -109,14 +109,62 @@ Hexagonix is licenced under BSD-3-Clause and comes with no warranty.
 
     <section class="bloco">
       <div class="largura">
-        <h2>Da inicialização ao shell</h2>
-        <ol class="cadeia">
-          <li><strong>Saturno</strong><span>1º estágio</span>Recebe o controle do BIOS e encontra o HBoot no volume FAT16.</li>
-          <li><strong>HBoot</strong><span>2º estágio</span>Verifica discos e memória e carrega o kernel. Com <kbd>F8</kbd>, aceita parâmetros e módulos.</li>
-          <li><strong>Hexagon</strong><span>kernel</span>Inicia os dispositivos, monta o volume e executa o <code>init</code>.</li>
-          <li><strong>init</strong><span>ambiente de usuário</span>Lê <code>/etc/rc</code>, inicia os serviços e abre o <code>login</code> em cada terminal.</li>
-        </ol>
-        <p class="mais"><a href="about.html">Conheça cada componente</a></p>
+        <h2>Componentes</h2>
+        <p>Do carregador de inicialização aos aplicativos, cada parte do sistema tem o seu repositório.</p>
+        <div class="camadas">
+          <article class="camada">
+            <div class="nivel">1º estágio<strong>Saturno</strong></div>
+            <div>
+              <p>Recebe o controle do BIOS e procura no volume o segundo estágio de inicialização, usando um driver próprio de leitura de FAT16.</p>
+              <a class="repo" href="https://github.com/hexagonix/Saturno">hexagonix/Saturno</a>
+            </div>
+          </article>
+          <article class="camada">
+            <div class="nivel">2º estágio<strong>HBoot</strong></div>
+            <div>
+              <p>Prepara o ambiente para o kernel. Verifica as unidades de disco disponíveis e a quantidade de memória, emite o tom de inicialização e carrega o Hexagon.</p>
+              <p>Pressionando <kbd>F8</kbd> nos primeiros segundos, é possível passar parâmetros ao kernel, carregar módulos no formato HBoot ou iniciar outro sistema presente no volume.</p>
+              <a class="repo" href="https://github.com/hexagonix/HBoot">hexagonix/HBoot</a>
+            </div>
+          </article>
+          <article class="camada">
+            <div class="nivel">kernel<strong>Hexagon</strong><img src="{{root}}assets/img/hexagon-logo.svg" alt="" width="60" height="60"></div>
+            <div>
+              <p>Kernel monolítico Unix-like, executado em modo protegido de 32 bits e escrito do zero. Oferece multitarefa preemptiva com escalonador round-robin, terminais virtuais, variáveis de ambiente por processo e uma API acessível por uma chamada de sistema.</p>
+              <p>Executa programas no formato HAPP, criado para ele. É a base do Hexagonix, mas independente dele.</p>
+              <a class="repo" href="https://github.com/hexagonix/Hexagon">hexagonix/Hexagon</a>
+            </div>
+          </article>
+          <article class="camada">
+            <div class="nivel">ambiente Unix<strong>Utilitários</strong></div>
+            <div>
+              <p>Os utilitários base do sistema, com uso e sintaxe parecidos com os do Unix, incluindo a inicialização do ambiente de usuário e o login.</p>
+              <ul class="etiquetas">
+                <li>init</li><li>login</li><li>sh</li><li>ls</li><li>cat</li><li>cp</li><li>mv</li><li>rm</li><li>mkdir</li><li>touch</li><li>ps</li><li>top</li><li>kill</li><li>man</li><li>su</li><li>passwd</li><li>adduser</li><li>uname</li><li>whoami</li><li>shutdown</li>
+              </ul>
+              <p>Também há ferramentas próprias, como <code>fnt</code>, <code>lshapp</code> e <code>lshmod</code>, e o <code>fasmX</code>, port do flat assembler que monta programas dentro do próprio sistema.</p>
+              <a class="repo" href="https://github.com/hexagonix/unix-apps">hexagonix/unix-apps</a>
+            </div>
+          </article>
+          <article class="camada">
+            <div class="nivel">ambiente gráfico<strong>Andromeda</strong></div>
+            <div>
+              <p>Aplicativos que vão além da filosofia Unix, construídos sobre a mesma base.</p>
+              <ul class="etiquetas">
+                <li>config</li><li>Quartzo</li><li>Lyoko</li><li>calculadora</li><li>piano</li><li>serial</li><li>ash</li>
+              </ul>
+              <a class="repo" href="https://github.com/hexagonix/andromeda-apps">hexagonix/andromeda-apps</a>
+            </div>
+          </article>
+          <article class="camada">
+            <div class="nivel">desenvolvimento<strong>Bibliotecas e fontes</strong></div>
+            <div>
+              <p>A libasm reúne as funções usadas pelos aplicativos para exibir texto, fazer cálculos, abrir arquivos e dispositivos e desenhar interfaces. As fontes gráficas do sistema são bitmaps escritos em Assembly.</p>
+              <a class="repo" href="https://github.com/hexagonix/lib">hexagonix/lib</a> · <a class="repo" href="https://github.com/hexagonix/xfnt">hexagonix/xfnt</a>
+            </div>
+          </article>
+        </div>
+        <p class="mais"><a href="about.html">Mais sobre o projeto</a></p>
       </div>
     </section>
 
