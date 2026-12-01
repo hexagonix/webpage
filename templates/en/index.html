@@ -1,0 +1,51 @@
+  <div class="ceu">
+    <div class="largura">
+      <img class="logo" src="{{root}}assets/img/planet.svg" alt="" width="150" height="150">
+      <div>
+        <h1>Hexagon<span class="ix">ix</span></h1>
+        <p class="prompt">root@Hexagonix:~#<span class="cursor" aria-hidden="true"></span></p>
+      </div>
+    </div>
+  </div>
+
+  <main id="conteudo">
+    <div class="largura colunas">
+      <div>
+        <p class="lead">Hexagonix is a 32-bit Unix-like operating system, written from scratch in x86 Assembly for the PC architecture.</p>
+        <p>It runs on Hexagon, a simple and lightweight monolithic kernel with preemptive multitasking, a virtual file system, users and permissions. The system includes the HBoot boot loader, shells, Unix-style utilities, graphical applications and the libraries used to write all of them. Everything is released under the BSD-3-Clause license.</p>
+        <p>The project is not meant to be a production system. The goal is a simple, well documented system with interfaces that are easy to follow, useful for learning how an operating system works on the inside.</p>
+
+        <figure>
+          <img class="pixel" src="{{root}}assets/img/screens/screen-04.png" alt="The Hexagonix shell listing files and running cowsay" width="800" height="600">
+          <figcaption>The default shell in Hexagonix 1.0. More pictures in the <a href="gallery.html">gallery</a>.</figcaption>
+        </figure>
+
+        <p>The history and components of the system are described in <a href="about.html">About</a>. Technical details are in <a href="features.html">Features</a>, and the steps to run it are in <a href="download.html">Download</a>.</p>
+      </div>
+
+      <aside class="lateral">
+        <section>
+          <h2>current release</h2>
+          <p class="versao-atual">{{ultimo_nome}}</p>
+          <p>Released on {{ultimo_data}}.<br>
+          <a href="https://github.com/hexagonix/hexagonix/releases/latest">Download</a> · <a href="releases.html#{{ultimo_ancora}}">What changed</a></p>
+        </section>
+        <section>
+          <h2>requirements</h2>
+          <ul>
+            <li>Pentium III or newer</li>
+            <li>32 MB of memory</li>
+            <li>BIOS or UEFI legacy mode</li>
+          </ul>
+        </section>
+        <section>
+          <h2>project</h2>
+          <ul>
+            <li><a href="https://github.com/hexagonix/src">Source code</a></li>
+            <li><a href="https://github.com/hexagonix/Doc">Documentation</a></li>
+            <li><a href="https://github.com/hexagonix/Distro/issues">Report a bug</a></li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </main>

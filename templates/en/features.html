@@ -1,0 +1,87 @@
+  <main id="conteudo">
+    <div class="largura">
+      <div class="texto">
+        <h1>Features</h1>
+        <p class="lead">What the Hexagon kernel and the Hexagonix userland offer today.</p>
+        <table>
+          <tr><th>Architecture</th><td>PC x86, 32-bit protected mode</td></tr>
+          <tr><th>Language</th><td>x86 Assembly, built with the flat assembler</td></tr>
+          <tr><th>Kernel</th><td>Hexagon, monolithic and Unix-like</td></tr>
+          <tr><th>Multitasking</th><td>Preemptive, with a round-robin scheduler</td></tr>
+          <tr><th>Executables</th><td>HAPP, Hexagon's own format</td></tr>
+          <tr><th>File system</th><td>FAT16B, behind a virtual file system</td></tr>
+          <tr><th>Video</th><td>VESA VBE in several resolutions, and text mode</td></tr>
+          <tr><th>Boot</th><td>Saturno and HBoot, through the BIOS</td></tr>
+          <tr><th>License</th><td>BSD-3-Clause</td></tr>
+        </table>
+      </div>
+
+      <section class="item">
+        <img src="{{root}}assets/illustrations/cpu.svg" alt="" width="150" height="120">
+        <div class="texto">
+          <h2>Processor</h2>
+          <p>Hexagon runs in 32-bit protected mode and was written to work on recent hardware as well as on old machines. The minimum is a Pentium III, from 1999, with SSE and MMX.</p>
+        </div>
+      </section>
+
+      <section class="item">
+        <img src="{{root}}assets/illustrations/tasks.svg" alt="" width="150" height="120">
+        <div class="texto">
+          <h2>Processes and multitasking</h2>
+          <p>Multitasking is preemptive, with a round-robin scheduler and an idle process. Each process has its own stack, a PID that is never reused and a state that tracks its life cycle: idle, blocked, running, ready or zombie.</p>
+          <p>Processes can be started without blocking the caller, with <code>spawn()</code>, and ended by PID, with <code>kill()</code>. Environment variables belong to each process and pass from parent to child.</p>
+        </div>
+      </section>
+
+      <section class="item">
+        <img src="{{root}}assets/illustrations/ram.svg" alt="" width="150" height="120">
+        <div class="texto">
+          <h2>Memory</h2>
+          <p>The system needs 32 MB. The first 16 MB belong to the kernel, and the rest goes to applications, utilities and open files. When there is more memory, the extra is reserved for user processes.</p>
+          <p>Each process's structures are allocated dynamically by the kernel, with <code>malloc()</code> and <code>free()</code> made safe under preemption.</p>
+        </div>
+      </section>
+
+      <section class="item">
+        <img src="{{root}}assets/illustrations/disk.svg" alt="" width="150" height="120">
+        <div class="texto">
+          <h2>Disks and files</h2>
+          <p>A virtual file system handles access to volumes, with read and write support for FAT16B. There are directories, absolute paths such as <code>/bin/ls</code> and paths relative to the current directory.</p>
+          <p>Files follow a Unix-style hierarchy: utilities in <code>/bin</code> and <code>/sbin</code>, configuration in <code>/etc</code> and manual pages in <code>/usr/share/man</code>.</p>
+        </div>
+      </section>
+
+      <section class="item">
+        <img src="{{root}}assets/illustrations/monitor.svg" alt="" width="150" height="120">
+        <div class="texto">
+          <h2>Video</h2>
+          <p>Hexagon supports VESA VBE graphics in several resolutions, and text mode as well. Text in graphics mode goes through its own font engine, and the system font can be changed in the settings application or with the <code>fnt</code> utility.</p>
+        </div>
+      </section>
+
+      <section class="item">
+        <img src="{{root}}assets/illustrations/keyboard.svg" alt="" width="150" height="120">
+        <div class="texto">
+          <h2>Terminals and input</h2>
+          <p>The system provides virtual terminals, each with its own session. PS/2 or USB keyboards and mice are supported, and a real-time clock keeps the date and time.</p>
+        </div>
+      </section>
+
+      <section class="item">
+        <img src="{{root}}assets/illustrations/ports.svg" alt="" width="150" height="120">
+        <div class="texto">
+          <h2>Serial and parallel ports</h2>
+          <p>Serial and parallel ports are used for communication, printing and debugging. When running in QEMU, the kernel's debug output can be written to a file on the host machine.</p>
+        </div>
+      </section>
+
+      <div class="texto">
+        <h2>Users</h2>
+        <p>Login uses a user database with hashed passwords. The <code>root</code> user has ID 0, and other users get IDs starting at 1. The <code>adduser</code>, <code>deluser</code>, <code>passwd</code> and <code>su</code> utilities manage accounts.</p>
+
+        <h2>Programs</h2>
+        <p>Programs use the HAPP executable format and talk to the kernel through a system call. <code>init</code> starts and watches services listed in <code>/etc/rc</code>, and the shells run scripts, look up programs in <code>PATH</code> and send processes to the background with <code>&amp;</code>.</p>
+        <p>The system is self-hosting: fasmX, the port of the flat assembler used to build Hexagonix, runs on it. You can write and build applications inside the system, including with the Lyoko IDE.</p>
+      </div>
+    </div>
+  </main>

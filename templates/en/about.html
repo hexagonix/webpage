@@ -1,0 +1,46 @@
+  <main id="conteudo">
+    <div class="largura texto">
+      <h1>About Hexagonix</h1>
+      <p class="lead">A Unix-like operating system developed from scratch in x86 Assembly, as a personal project started in 2015.</p>
+      <p>The architecture and utilities of Hexagonix are inspired by Version 7 UNIX, without pursuing binary or interface compatibility with it. No code comes from V7 or from other projects. The utilities were written to resemble the function and look of their Unix counterparts.</p>
+      <p>The system itself is in English, and the documentation is available in English and Portuguese. Since System I, the source code and comments are written in English too, to make collaboration easier.</p>
+
+      <h2>Components</h2>
+      <p>Hexagonix is split into components that work together from the moment the machine is powered on.</p>
+
+      <h3>Saturno</h3>
+      <p>The first boot stage. It takes control from the BIOS and looks for the second stage on the volume, using a FAT16 read driver. <a href="https://github.com/hexagonix/Saturno">hexagonix/Saturno</a></p>
+
+      <h3>HBoot</h3>
+      <p>The second stage, which prepares the environment for the kernel. It checks the available disk drives and the amount of memory, plays the boot tone and loads Hexagon. Pressing <kbd>F8</kbd> in the first seconds lets you pass parameters to the kernel, load modules in the HBoot format or start another system found on the volume. <a href="https://github.com/hexagonix/HBoot">hexagonix/HBoot</a></p>
+
+      <h3>Hexagon</h3>
+      <p>The kernel. Monolithic, running in 32-bit protected mode and written from scratch, with preemptive multitasking, virtual terminals and an API reached through a system call. It runs programs in HAPP, an executable format made for it. It is the base of Hexagonix, but independent from it. <a href="https://github.com/hexagonix/Hexagon">hexagonix/Hexagon</a></p>
+
+      <h3>Unix utilities</h3>
+      <p>The base utilities of the system, with usage and syntax close to Unix: <code>init</code>, <code>login</code>, <code>sh</code>, <code>ls</code>, <code>cat</code>, <code>cp</code>, <code>mv</code>, <code>rm</code>, <code>ps</code>, <code>top</code>, <code>man</code>, <code>su</code> and more. There are also tools of its own, such as <code>fnt</code>, <code>lshapp</code> and <code>lshmod</code>, and <code>fasmX</code>, a port of the flat assembler that builds programs inside the system itself. <a href="https://github.com/hexagonix/unix-apps">hexagonix/unix-apps</a></p>
+
+      <h3>Andromeda</h3>
+      <p>Applications that do not follow the Unix philosophy: system settings, the Quartzo text editor, the Lyoko IDE, a calculator, a piano, a serial communication utility and the Andromeda Shell. <a href="https://github.com/hexagonix/andromeda-apps">hexagonix/andromeda-apps</a></p>
+
+      <h3>Libraries and fonts</h3>
+      <p>libasm gathers the functions applications use to print text, do math, open files and devices and draw interfaces. The graphical fonts of the system are bitmaps written in Assembly. <a href="https://github.com/hexagonix/lib">hexagonix/lib</a>, <a href="https://github.com/hexagonix/xfnt">hexagonix/xfnt</a></p>
+
+      <h2>History</h2>
+      <ol class="historia">
+        <li><time datetime="2015">2015</time><span>Development starts, with the system and its code written in Portuguese.</span></li>
+        <li><time datetime="2022-05">May 2022</time><span>Hexagonix H1, the first widely tested release marked as stable.</span></li>
+        <li><time datetime="2022-12">Dec 2022</time><span>Hexagonix H2, which merges the Hexagonix and Andromeda distributions into one.</span></li>
+        <li><time datetime="2024-06">Jun 2024</time><span>System I, the result of project Raava. Code and comments move to English.</span></li>
+        <li><time datetime="2025-03">Mar 2025</time><span>System II, the result of project Zonai.</span></li>
+        <li><time datetime="2026-08">Aug 2026</time><span>Hexagonix 1.0, with preemptive multitasking, directories and a new user model.</span></li>
+      </ol>
+      <p>The full history of each release is in <a href="releases.html">Releases</a>.</p>
+
+      <h2>Inspirations</h2>
+      <p>Several projects helped with ideas and well documented code: <a href="https://www.menuetos.net/">MenuetOS</a>, <a href="https://kolibrios.org/en/">KolibriOS</a>, <a href="http://mikeos.sourceforge.net/">MikeOS</a>, <a href="http://www.sebastianmihai.com/snowdrop/">Snowdrop OS</a>, <a href="https://github.com/0x5CE/alotware">Alotware</a>, <a href="https://github.com/microsoft/MS-DOS">MS-DOS</a>, <a href="https://www.pdos.org/">PDOS</a>, <a href="https://github.com/dspinellis/unix-history-repo/tree/Research-V7-Snapshot-Development">Version 7 UNIX</a>, <a href="https://www.freebsd.org/">FreeBSD</a>, <a href="https://kernel.org">Linux</a>, <a href="https://github.com/apple/darwin-xnu">XNU</a>, <a href="https://github.com/littlekernel/lk">LittleKernel</a> and <a href="https://fuchsia.dev/">Fuchsia</a>. For more complete x86 Assembly systems aimed at daily use, take a look at MenuetOS and KolibriOS.</p>
+
+      <h2>Contributing</h2>
+      <p>If you write x86 Assembly and want to help, send an <a href="mailto:hexagonixdev@gmail.com">email</a>. Bugs can be reported on <a href="https://github.com/hexagonix/Distro/issues">GitHub</a>, with as much detail as possible: machine model, processor, memory, install device and what happened. Translation fixes in the documentation are welcome too, as an issue or a pull request.</p>
+    </div>
+  </main>

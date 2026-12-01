@@ -1,0 +1,71 @@
+  <main id="conteudo">
+    <div class="largura">
+      <div class="texto">
+        <h1>Download e instalação</h1>
+        <p class="lead">O Hexagonix pode rodar em uma máquina virtual ou ser gravado em um disco para uma máquina real.</p>
+        <p>A versão estável mais recente é o <strong>{{ultimo_nome}}</strong>, lançado em {{ultimo_data}}. Ela está na <a href="https://github.com/hexagonix/hexagonix/releases/latest">página de lançamentos</a>, em duas imagens de disco:</p>
+        <table>
+          <tr><th><code>hexagonix.img</code></th><td>Para o QEMU e para gravar em disco rígido, SSD ou pendrive.</td></tr>
+          <tr><th><code>hexagonix.vdi</code></th><td>Para o VirtualBox e outros virtualizadores. Não serve para gravar em disco.</td></tr>
+        </table>
+        <p>As imagens no ramo principal do <a href="https://github.com/hexagonix/hexagonix">repositório</a> são sempre de desenvolvimento, como o CURRENT do FreeBSD. Para uma versão estável, use a página de lançamentos e evite nomes com <code>-dev</code>, <code>beta</code> ou <code>CURRENT</code>.</p>
+      </div>
+
+      <h2>Requisitos</h2>
+      <section class="item">
+        <img src="{{root}}assets/illustrations/cpu.svg" alt="" width="150" height="120">
+        <div class="texto">
+          <h3>Processador</h3>
+          <p>Pentium III com SSE e MMX, ou mais recente. Recomendado: Pentium D ou mais recente.</p>
+        </div>
+      </section>
+      <section class="item">
+        <img src="{{root}}assets/illustrations/ram.svg" alt="" width="150" height="120">
+        <div class="texto">
+          <h3>Memória</h3>
+          <p>32 MB no mínimo, porque o kernel reserva 16 MB para si e precisa de pelo menos mais 16 MB para os programas. Recomendado: 50 MB.</p>
+        </div>
+      </section>
+      <section class="item">
+        <img src="{{root}}assets/illustrations/disk.svg" alt="" width="150" height="120">
+        <div class="texto">
+          <h3>Disco</h3>
+          <p>Disco IDE ou SATA com pelo menos 50 MB, ou um pendrive. A inicialização é feita por BIOS ou pelo modo legado do UEFI, e o boot seguro não é suportado.</p>
+        </div>
+      </section>
+      <section class="item">
+        <img src="{{root}}assets/illustrations/monitor.svg" alt="" width="150" height="120">
+        <div class="texto">
+          <h3>Vídeo e periféricos</h3>
+          <p>Placa VGA colorida com 2 MB de memória de vídeo, teclado PS/2 ou USB e, opcionalmente, mouse PS/2 ou USB.</p>
+        </div>
+      </section>
+
+      <div class="texto">
+        <h2>Rodar no QEMU</h2>
+        <p>Instale o QEMU pelo gerenciador de pacotes do seu sistema, ou baixe em <a href="https://www.qemu.org/download/">qemu.org</a> para Windows e macOS.</p>
+<pre><code><span class="s"># Debian, Ubuntu e derivados</span>
+<span class="p">$</span> sudo apt install qemu-system-x86
+<span class="s"># Fedora</span>
+<span class="p">$</span> sudo dnf install qemu-system-x86
+<span class="s"># FreeBSD</span>
+<span class="p">#</span> pkg install qemu</code></pre>
+        <p>Depois, inicie a máquina virtual com a imagem baixada:</p>
+<pre><code><span class="p">$</span> qemu-system-i386 -hda hexagonix.img -m 32 -enable-kvm -serial file:Serial.txt</code></pre>
+        <p>O KVM só existe no Linux, então remova <code>-enable-kvm</code> no FreeBSD e no macOS. Sem ele o sistema fica mais lento, e o VirtualBox pode ser uma alternativa. O parâmetro <code>-serial</code> é opcional e grava a saída de depuração do kernel e dos aplicativos em <code>Serial.txt</code>.</p>
+
+        <h2>Rodar no VirtualBox</h2>
+        <p>Crie uma máquina virtual do tipo "Other/Unknown" de 32 bits, com pelo menos 32 MB de memória, e use <code>hexagonix.vdi</code> como disco.</p>
+
+        <h2>Instalar em uma máquina real</h2>
+        <p>Grave <code>hexagonix.img</code> no disco ou pendrive de destino. No Linux, BSD e macOS:</p>
+<pre><code><span class="p">#</span> dd if=hexagonix.img of=/dev/<span class="s">DISPOSITIVO</span></code></pre>
+        <p class="aviso">Todo o conteúdo do dispositivo será apagado. Confira o caminho antes de gravar: no Linux costuma ser algo como <code>/dev/sdb</code>, e no macOS, <code>/dev/rdisk1</code>.</p>
+        <p>As versões mais recentes não foram testadas extensivamente em máquinas reais. Se algo der errado, <a href="https://github.com/hexagonix/Distro/issues">reporte o erro</a> informando o modelo da máquina, o processador, a memória, a placa de vídeo e o dispositivo usado na instalação.</p>
+
+        <h2>Primeiro login</h2>
+        <p>Entre com o usuário <code>root</code> e a senha <code>root</code>, ou com <code>jack</code> e a senha <code>jack</code>. Novos usuários podem ser criados pelo <code>root</code> com o <code>adduser</code>. Não remova o usuário <code>root</code>, porque isso pode deixar o sistema inutilizável.</p>
+        <p>O guia completo está na <a href="https://github.com/hexagonix/Doc/blob/main/Hexagonix/README.pt.md">documentação</a>.</p>
+      </div>
+    </div>
+  </main>

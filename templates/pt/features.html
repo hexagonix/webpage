@@ -1,0 +1,87 @@
+  <main id="conteudo">
+    <div class="largura">
+      <div class="texto">
+        <h1>Características</h1>
+        <p class="lead">O que o kernel Hexagon e o ambiente do Hexagonix oferecem hoje.</p>
+        <table>
+          <tr><th>Arquitetura</th><td>PC x86, modo protegido de 32 bits</td></tr>
+          <tr><th>Linguagem</th><td>Assembly x86, montado com o flat assembler</td></tr>
+          <tr><th>Kernel</th><td>Hexagon, monolítico e Unix-like</td></tr>
+          <tr><th>Multitarefa</th><td>Preemptiva, com escalonador round-robin</td></tr>
+          <tr><th>Executáveis</th><td>Formato HAPP, próprio do Hexagon</td></tr>
+          <tr><th>Sistema de arquivos</th><td>FAT16B, com sistema de arquivos virtual</td></tr>
+          <tr><th>Vídeo</th><td>VESA VBE em várias resoluções e modo texto</td></tr>
+          <tr><th>Inicialização</th><td>Saturno e HBoot, por BIOS</td></tr>
+          <tr><th>Licença</th><td>BSD-3-Clause</td></tr>
+        </table>
+      </div>
+
+      <section class="item">
+        <img src="{{root}}assets/illustrations/cpu.svg" alt="" width="150" height="120">
+        <div class="texto">
+          <h2>Processador</h2>
+          <p>O Hexagon roda em modo protegido de 32 bits e foi escrito para ser compatível tanto com hardware recente quanto com máquinas antigas. O mínimo é um Pentium III, de 1999, com suporte a SSE e MMX.</p>
+        </div>
+      </section>
+
+      <section class="item">
+        <img src="{{root}}assets/illustrations/tasks.svg" alt="" width="150" height="120">
+        <div class="texto">
+          <h2>Processos e multitarefa</h2>
+          <p>A multitarefa é preemptiva, com escalonador round-robin e um processo idle. Cada processo tem a sua própria pilha, um PID que nunca é reaproveitado e um estado que marca o seu ciclo de vida: ocioso, bloqueado, em execução, pronto ou zumbi.</p>
+          <p>Processos podem ser iniciados sem bloquear quem os chamou, com <code>spawn()</code>, e encerrados pelo PID, com <code>kill()</code>. As variáveis de ambiente são por processo e passam de pai para filho.</p>
+        </div>
+      </section>
+
+      <section class="item">
+        <img src="{{root}}assets/illustrations/ram.svg" alt="" width="150" height="120">
+        <div class="texto">
+          <h2>Memória</h2>
+          <p>O sistema precisa de 32 MB. Os primeiros 16 MB ficam com o kernel, e o restante vai para os aplicativos, utilitários e arquivos abertos. Quando há mais memória, o que sobra é reservado para os processos do usuário.</p>
+          <p>As estruturas de cada processo são alocadas dinamicamente pelo kernel, com <code>malloc()</code> e <code>free()</code> seguros sob preempção.</p>
+        </div>
+      </section>
+
+      <section class="item">
+        <img src="{{root}}assets/illustrations/disk.svg" alt="" width="150" height="120">
+        <div class="texto">
+          <h2>Discos e arquivos</h2>
+          <p>Um sistema de arquivos virtual organiza o acesso aos volumes, com leitura e escrita em FAT16B. Há diretórios, caminhos absolutos como <code>/bin/ls</code> e caminhos relativos ao diretório atual.</p>
+          <p>Os arquivos seguem uma hierarquia no estilo Unix: utilitários em <code>/bin</code> e <code>/sbin</code>, configuração em <code>/etc</code> e manuais em <code>/usr/share/man</code>.</p>
+        </div>
+      </section>
+
+      <section class="item">
+        <img src="{{root}}assets/illustrations/monitor.svg" alt="" width="150" height="120">
+        <div class="texto">
+          <h2>Vídeo</h2>
+          <p>O Hexagon suporta gráficos VESA VBE em várias resoluções e também o modo texto. O texto em modo gráfico passa por um motor de fontes próprio, e o usuário pode trocar a fonte do sistema pelo aplicativo de configurações ou pelo utilitário <code>fnt</code>.</p>
+        </div>
+      </section>
+
+      <section class="item">
+        <img src="{{root}}assets/illustrations/keyboard.svg" alt="" width="150" height="120">
+        <div class="texto">
+          <h2>Terminais e entrada</h2>
+          <p>O sistema oferece terminais virtuais, cada um com a sua sessão. Teclados e mouses PS/2 ou USB são suportados, e um relógio em tempo real mantém a data e a hora.</p>
+        </div>
+      </section>
+
+      <section class="item">
+        <img src="{{root}}assets/illustrations/ports.svg" alt="" width="150" height="120">
+        <div class="texto">
+          <h2>Portas seriais e paralelas</h2>
+          <p>As portas seriais e paralelas servem para comunicação, impressão e depuração. Rodando no QEMU, a saída de depuração do kernel pode ser gravada em um arquivo da máquina hospedeira.</p>
+        </div>
+      </section>
+
+      <div class="texto">
+        <h2>Usuários</h2>
+        <p>O login usa uma base de usuários com senhas protegidas por hash. O usuário <code>root</code> tem identificador 0, e os demais recebem identificadores a partir de 1. Os utilitários <code>adduser</code>, <code>deluser</code>, <code>passwd</code> e <code>su</code> cuidam das contas.</p>
+
+        <h2>Programas</h2>
+        <p>Os programas usam o formato executável HAPP e falam com o kernel por uma chamada de sistema. O <code>init</code> inicia e monitora serviços a partir de <code>/etc/rc</code>, e os shells executam scripts, buscam programas pelo <code>PATH</code> e colocam processos em segundo plano com <code>&amp;</code>.</p>
+        <p>O sistema é self-hosting: o fasmX, port do flat assembler usado para construir o Hexagonix, roda sobre ele. Dá para escrever e montar aplicativos dentro do próprio sistema, inclusive com a IDE Lyoko.</p>
+      </div>
+    </div>
+  </main>

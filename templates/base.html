@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta name="theme-color" content="#0A1024">
+  <link rel="canonical" href="{{canonical}}">
+  <link rel="alternate" hreflang="en" href="{{url_en}}">
+  <link rel="alternate" hreflang="pt-BR" href="{{url_pt}}">
+  <link rel="alternate" hreflang="x-default" href="{{url_en}}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hexagonix">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{canonical}}">
+  <meta property="og:image" content="{{dominio}}assets/img/banner.png">
+  <meta property="og:locale" content="{{og_locale}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="{{root}}assets/img/hexagonix-logo-planet.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{root}}assets/img/hexagonix-logo-planet.png">
+  <link rel="stylesheet" href="{{root}}assets/css/style.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">{{pular}}</a>
+  <header class="topo">
+    <div class="largura">
+      <a class="marca" href="index.html">
+        <img src="{{root}}assets/img/planet.svg" alt="" width="36" height="36">
+        <span>Hexagon<span class="ix">ix</span></span>
+      </a>
+      <nav class="menu">
+        {{menu}}
+      </nav>
+      <a class="idioma" href="{{outro_href}}" hreflang="{{outro_lang}}" lang="{{outro_lang}}">{{outro_rotulo}}</a>
+    </div>
+  </header>
+{{body}}
+  <footer class="rodape">
+    <div class="largura">
+      <p>Copyright © 2015-2026 Felipe Miguel Nery Lunkes. <a href="https://github.com/hexagonix/Doc/blob/main/LICENSES/BSD-3">BSD-3-Clause</a>.</p>
+      <p><a href="https://github.com/hexagonix">GitHub</a> · <a href="https://twitter.com/hexagonixOS">@hexagonixOS</a> · <a href="mailto:hexagonixdev@gmail.com">hexagonixdev@gmail.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>

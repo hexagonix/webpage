@@ -1,0 +1,509 @@
+#!/usr/bin/env python3
+#
+# Gera o site do Hexagonix em dist/, usando o repositório Doc como fonte
+# das imagens e do histórico de lançamentos.
+#
+# Uso: python3 build.py [--doc CAMINHO] [--atualizar]
+#
+# Sem --doc, clona o hexagonix/Doc (ramo main) em .cache/Doc.
+#
+# Copyright (c) 2015-2026 Felipe Miguel Nery Lunkes
+# Licenciado sob BSD-3-Clause.
+
+import argparse
+import html
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+from PIL import Image
+
+RAIZ = Path(__file__).resolve().parent
+SAIDA = RAIZ / "dist"
+DOC_REMOTO = "https://github.com/hexagonix/Doc.git"
+DOMINIO = "https://hx.lunx.me/"
+
+# Área da tela do sistema dentro das capturas, sem a janela do QEMU
+RECORTE_CAPTURA = (26, 86, 826, 686)
+TOTAL_CAPTURAS = 10
+
+IDIOMAS = {
+    "en": {
+        "pasta": "",
+        "html_lang": "en",
+        "og_locale": "en_US",
+        "outro": "pt",
+        "rotulo_outro": "PT",
+        "pular": "Skip to content",
+        "menu": [
+            ("index.html", "Home"),
+            ("about.html", "About"),
+            ("features.html", "Features"),
+            ("releases.html", "Releases"),
+            ("gallery.html", "Gallery"),
+            ("download.html", "Download"),
+        ],
+        "meses": ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        "data": "{mes} {dia}, {ano}",
+        "lancado": "Released",
+        "build": "Build",
+        "commit": "Commit",
+        "abas_lancamentos": [
+            ("releases.html", "Supported"),
+            ("projects.html", "Projects"),
+            ("discontinued.html", "Discontinued"),
+        ],
+        "secoes_rel": ["Supported versions", "Development versions",
+                       "Discontinued versions"],
+        "descontinuadas_wrapper": "Discontinued versions of Hexagonix",
+        "fonte_rel": "Generated from the release notes in the",
+        "repo_doc": "Doc repository",
+    },
+    "pt": {
+        "pasta": "pt/",
+        "html_lang": "pt-BR",
+        "og_locale": "pt_BR",
+        "outro": "en",
+        "rotulo_outro": "EN",
+        "pular": "Pular para o conteúdo",
+        "menu": [
+            ("index.html", "Início"),
+            ("about.html", "Sobre"),
+            ("features.html", "Características"),
+            ("releases.html", "Lançamentos"),
+            ("gallery.html", "Galeria"),
+            ("download.html", "Download"),
+        ],
+        "meses": ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.",
+                  "jul.", "ago.", "set.", "out.", "nov.", "dez."],
+        "data": "{dia} {mes} {ano}",
+        "lancado": "Lançado em",
+        "build": "Build",
+        "commit": "Commit",
+        "abas_lancamentos": [
+            ("releases.html", "Suportadas"),
+            ("projects.html", "Projetos"),
+            ("discontinued.html", "Descontinuadas"),
+        ],
+        "secoes_rel": ["Versões suportadas", "Versões de desenvolvimento",
+                       "Versões descontinuadas"],
+        "descontinuadas_wrapper": "Versões descontinuadas do Hexagonix",
+        "fonte_rel": "Gerado a partir do anúncio de versões no",
+        "repo_doc": "repositório Doc",
+    },
+}
+
+# Páginas comuns aos dois idiomas, com título e descrição em cada um
+PAGINAS = {
+    "index.html": {
+        "en": ("Hexagonix · A Unix-like operating system in x86 Assembly",
+               "Hexagonix is a 32-bit Unix-like operating system written from scratch in x86 Assembly, built on the Hexagon kernel."),
+        "pt": ("Hexagonix · Sistema operacional Unix-like em Assembly x86",
+               "O Hexagonix é um sistema operacional Unix-like de 32 bits escrito do zero em Assembly x86, sobre o kernel Hexagon."),
+    },
+    "about.html": {
+        "en": ("About · Hexagonix", "The history, components and inspirations of Hexagonix."),
+        "pt": ("Sobre · Hexagonix", "A história, os componentes e as inspirações do Hexagonix."),
+    },
+    "features.html": {
+        "en": ("Features · Hexagonix", "What the Hexagon kernel and the Hexagonix userland can do."),
+        "pt": ("Características · Hexagonix", "O que o kernel Hexagon e o ambiente do Hexagonix oferecem."),
+    },
+    "gallery.html": {
+        "en": ("Gallery · Hexagonix", "Screenshots of Hexagonix running in a virtual machine."),
+        "pt": ("Galeria · Hexagonix", "Capturas de tela do Hexagonix em execução."),
+    },
+    "download.html": {
+        "en": ("Download · Hexagonix", "Get Hexagonix and run it in QEMU, VirtualBox or on a real machine."),
+        "pt": ("Download · Hexagonix", "Baixe o Hexagonix e rode no QEMU, no VirtualBox ou em uma máquina real."),
+    },
+}
+
+PAGINAS_REL = {
+    "releases.html": {
+        "en": ("Releases · Hexagonix", "Supported versions of Hexagonix and their changelog."),
+        "pt": ("Lançamentos · Hexagonix", "Versões suportadas do Hexagonix e seus changelogs."),
+    },
+    "projects.html": {
+        "en": ("Projects · Hexagonix", "Development projects that became Hexagonix releases."),
+        "pt": ("Projetos · Hexagonix", "Projetos de desenvolvimento que deram origem às versões do Hexagonix."),
+    },
+    "discontinued.html": {
+        "en": ("Discontinued versions · Hexagonix", "Older Hexagonix releases that no longer receive support."),
+        "pt": ("Versões descontinuadas · Hexagonix", "Versões antigas do Hexagonix que não recebem mais suporte."),
+    },
+}
+
+
+# Doc
+
+def obter_doc(caminho, atualizar):
+    if caminho:
+        doc = Path(caminho).resolve()
+        if not (doc / "Hexagonix" / "REL.pt.md").exists():
+            sys.exit(f"{doc} não parece ser o repositório Doc")
+        return doc
+
+    doc = RAIZ / ".cache" / "Doc"
+    if not doc.exists():
+        doc.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["git", "clone", "--depth", "1", "--branch", "main",
+                        DOC_REMOTO, str(doc)], check=True)
+    elif atualizar:
+        subprocess.run(["git", "-C", str(doc), "pull", "--ff-only"], check=True)
+    return doc
+
+
+# Markdown do REL.md, só o subconjunto que ele usa
+
+def inline(texto):
+    texto = html.escape(texto, quote=False)
+    texto = texto.replace(":construction:", "⚠").replace(":heart:", "♥")
+    # Trechos de código saem antes, para o * dentro deles não virar ênfase
+    codigos = []
+    def guardar(m):
+        codigos.append(m.group(1))
+        return f"\x00{len(codigos) - 1}\x00"
+    texto = re.sub(r"`([^`]+)`", guardar, texto)
+    texto = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", texto)
+    texto = re.sub(r"(?<![\w*])\*([^*\s][^*]*)\*(?![\w*])", r"<em>\1</em>", texto)
+    texto = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)",
+                   lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', texto)
+    return re.sub(r"\x00(\d+)\x00", lambda m: f"<code>{codigos[int(m.group(1))]}</code>", texto)
+
+
+LISTA = re.compile(r"^(\s*)[-*] (?:\[[ x]\] )?(.*)$")
+
+
+def markdown(linhas):
+    saida = []
+    paragrafo = []
+    pilha = []  # níveis de recuo das listas abertas
+
+    def fechar_paragrafo():
+        if paragrafo:
+            saida.append("<p>" + inline(" ".join(paragrafo)) + "</p>")
+            paragrafo.clear()
+
+    def fechar_listas(ate=-1):
+        while pilha and pilha[-1] > ate:
+            pilha.pop()
+            saida.append("</li></ul>")
+
+    for linha in linhas:
+        if not linha.strip():
+            fechar_paragrafo()
+            continue
+        item = LISTA.match(linha)
+        if item:
+            fechar_paragrafo()
+            recuo = len(item.group(1).expandtabs(2))
+            if pilha and recuo > pilha[-1]:
+                pilha.append(recuo)
+                saida.append("<ul><li>")
+            else:
+                fechar_listas(recuo)
+                if pilha and pilha[-1] == recuo:
+                    saida.append("</li><li>")
+                else:
+                    pilha.append(recuo)
+                    saida.append("<ul><li>")
+            saida.append(inline(item.group(2)))
+            continue
+        if pilha and linha.startswith(" "):
+            saida.append(" " + inline(linha.strip()))
+            continue
+        fechar_listas()
+        if linha.startswith(">"):
+            fechar_paragrafo()
+            saida.append('<p class="aviso">' + inline(linha.lstrip("> ").strip()) + "</p>")
+            continue
+        paragrafo.append(linha.strip())
+
+    fechar_paragrafo()
+    fechar_listas()
+    return "\n".join(saida)
+
+
+# Estrutura do REL.md: seções "## " com blocos <details> aninhados
+
+RUIDO = re.compile(r"^\s*(<div[^>]*>|</div>|<br>|<summary.*|<img .*|<!--.*-->|<p[^>]*>|</p>)\s*$")
+DATA = re.compile(r"(?:\*\*)?(?:Data de lançamento|Release date)(?:\*\*)?:\s*(\d{2})/(\d{2})/(\d{4})")
+BUILD = re.compile(r"\*\*BuildId[^*]*\*\*:\s*([0-9a-f-]+)")
+COMMIT = re.compile(r"\*\*Commit\*\*:\s*\[([0-9a-f]+)\]\(([^)]+)\)")
+
+
+class Bloco:
+    def __init__(self, titulo):
+        self.titulo = titulo
+        self.linhas = []
+        self.filhos = []
+
+
+def ler_rel(arquivo):
+    secoes = []
+    pilha = None
+    for linha in arquivo.read_text(encoding="utf-8").splitlines():
+        if linha.startswith("## "):
+            raiz = Bloco(linha[3:].strip())
+            secoes.append(raiz)
+            pilha = [raiz]
+            continue
+        if pilha is None:
+            continue
+        aberto = re.match(r'\s*<details title="([^"]+)"', linha)
+        if aberto:
+            novo = Bloco(aberto.group(1))
+            pilha[-1].filhos.append(novo)
+            pilha.append(novo)
+            continue
+        if linha.strip() == "</details>":
+            if len(pilha) > 1:
+                pilha.pop()
+            continue
+        if RUIDO.match(linha):
+            continue
+        pilha[-1].linhas.append(linha.replace("<br>", ""))
+    return secoes
+
+
+def metadados(bloco):
+    meta = {}
+    restantes = []
+    for linha in bloco.linhas:
+        if m := DATA.search(linha):
+            meta["data"] = (int(m.group(1)), int(m.group(2)), int(m.group(3)))
+            continue
+        if m := BUILD.search(linha):
+            meta["build"] = m.group(1)
+            continue
+        if m := COMMIT.search(linha):
+            meta["commit"] = (m.group(1), m.group(2))
+            continue
+        restantes.append(linha)
+    return meta, restantes
+
+
+def formatar_data(data, idioma):
+    dia, mes, ano = data
+    cfg = IDIOMAS[idioma]
+    return cfg["data"].format(dia=dia, mes=cfg["meses"][mes - 1], ano=ano)
+
+
+def ancora(texto):
+    texto = texto.lower()
+    for de, para in (("áàâã", "a"), ("éê", "e"), ("í", "i"), ("óôõ", "o"), ("ú", "u"), ("ç", "c")):
+        for c in de:
+            texto = texto.replace(c, para)
+    return re.sub(r"[^a-z0-9]+", "-", texto).strip("-")
+
+
+def render_bloco(bloco, gemeo, idioma, nivel=0, aberto=False):
+    # As datas vêm do bloco em português, que usa sempre dia/mês/ano
+    meta, linhas = metadados(bloco)
+    meta_pt, _ = metadados(gemeo)
+    if "data" in meta_pt:
+        meta["data"] = meta_pt["data"]
+    cfg = IDIOMAS[idioma]
+
+    titulo = re.sub(r"\s*\((?:\d{4}-\d{4})\)\s*", " ", bloco.titulo).strip()
+    selos = []
+    if "data" in meta:
+        ano, mes, dia = meta["data"][2], meta["data"][1], meta["data"][0]
+        selos.append(f'<time datetime="{ano:04d}-{mes:02d}-{dia:02d}">{cfg["lancado"]} {formatar_data(meta["data"], idioma)}</time>')
+    if "commit" in meta:
+        selos.append(f'<a href="{meta["commit"][1]}">{cfg["commit"]} {meta["commit"][0]}</a>')
+    if "build" in meta:
+        selos.append(f'<span>{cfg["build"]} {meta["build"][:8]}</span>')
+
+    corpo = markdown(linhas)
+    filhos = "\n".join(render_bloco(f, g, idioma, nivel + 1)
+                       for f, g in zip(bloco.filhos, gemeo.filhos))
+
+    classe = "versao" if nivel == 0 else "versao sub"
+    atributo = " open" if aberto else ""
+    return (f'<details class="{classe}" id="{ancora(titulo)}"{atributo}>\n'
+            f'<summary><span class="nome">{html.escape(titulo)}</span>'
+            + (f'<span class="selos">{"".join(selos)}</span>' if selos else "")
+            + "</summary>\n"
+            f'<div class="changelog">\n{corpo}\n{filhos}\n</div>\n</details>')
+
+
+def blocos_da_secao(secao, gemeo, idioma):
+    # Desfaz o bloco que só agrupa as versões descontinuadas
+    pares = list(zip(secao.filhos, gemeo.filhos))
+    while len(pares) == 1 and not any(l.strip() for l in pares[0][0].linhas):
+        pares = list(zip(pares[0][0].filhos, pares[0][1].filhos))
+    return pares
+
+
+def gerar_lancamentos(doc, idioma):
+    rel = ler_rel(doc / "Hexagonix" / f"REL.{idioma}.md")
+    rel_pt = ler_rel(doc / "Hexagonix" / "REL.pt.md")
+    if len(rel) != 3 or len(rel_pt) != 3:
+        sys.exit(f"REL.{idioma}.md mudou de estrutura: esperava 3 seções")
+
+    paginas = {}
+    for i, nome in enumerate(("releases.html", "projects.html", "discontinued.html")):
+        secao, gemeo = rel[i], rel_pt[i]
+        intro = markdown(secao.linhas)
+        pares = blocos_da_secao(secao, gemeo, idioma)
+        blocos = "\n".join(render_bloco(b, g, idioma, aberto=(i == 0 and n == 0))
+                           for n, (b, g) in enumerate(pares))
+        paginas[nome] = (intro, blocos)
+
+    # Versão mais recente, para a página inicial
+    atual, atual_pt = rel[0].filhos[0], rel_pt[0].filhos[0]
+    meta, _ = metadados(atual_pt)
+    ultimo = {
+        "nome": atual.titulo,
+        "data": formatar_data(meta["data"], idioma) if "data" in meta else "",
+        "ancora": ancora(atual.titulo),
+    }
+    return paginas, ultimo
+
+
+# Imagens derivadas do Doc
+
+def copiar_imagens(doc):
+    img = doc / "Img"
+    destino = SAIDA / "assets" / "img"
+    (destino / "screens").mkdir(parents=True, exist_ok=True)
+
+    for nome in ("banner.png", "hexagonix-logo-planet.svg", "hexagonix-logo-planet.png",
+                 "hexagon-logo.svg", "hboot.png"):
+        shutil.copy2(img / nome, destino / nome)
+
+    # Logo sem o retângulo de fundo, para usar sobre a página
+    planeta = (img / "hexagonix-logo-planet.svg").read_text(encoding="utf-8")
+    planeta = re.sub(r'\s*<g [^>]*inkscape:label="fundo">.*?</g>', "", planeta, count=1, flags=re.S)
+    (destino / "planet.svg").write_text(planeta, encoding="utf-8")
+
+    # Fundo do topo da página: estrelas e planetas do banner
+    banner = (img / "banner.svg").read_text(encoding="utf-8")
+    camadas = []
+    for camada in ("estrelas", "planetas"):
+        m = re.search(r'(<g inkscape:groupmode="layer" inkscape:label="%s">.*?\n  </g>)' % camada, banner, re.S)
+        if not m:
+            sys.exit(f"camada {camada} não encontrada em banner.svg")
+        camadas.append(m.group(1).replace(' inkscape:groupmode="layer"', "").replace("inkscape:label", "data-camada"))
+    (destino / "ceu.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 500" preserveAspectRatio="xMidYMax slice">\n  '
+        + "\n  ".join(camadas) + "\n</svg>\n", encoding="utf-8")
+
+    for i in range(1, TOTAL_CAPTURAS + 1):
+        origem = img / f"hexagonix-screenshot-{i}.png"
+        captura = Image.open(origem).convert("RGB")
+        if captura.size != (852, 715):
+            sys.exit(f"{origem.name} mudou de tamanho, ajuste RECORTE_CAPTURA")
+        captura.crop(RECORTE_CAPTURA).save(destino / "screens" / f"screen-{i:02d}.png", optimize=True)
+
+
+# Páginas
+
+def menu(idioma, atual):
+    itens = []
+    for arquivo, rotulo in IDIOMAS[idioma]["menu"]:
+        ativo = atual == arquivo or (arquivo == "releases.html" and atual in PAGINAS_REL)
+        marca = ' aria-current="page"' if ativo else ""
+        itens.append(f'<a href="{arquivo}"{marca}>{rotulo}</a>')
+    return "\n        ".join(itens)
+
+
+def abas_lancamentos(idioma, atual):
+    itens = []
+    for arquivo, rotulo in IDIOMAS[idioma]["abas_lancamentos"]:
+        marca = ' aria-current="page"' if arquivo == atual else ""
+        itens.append(f'<a href="{arquivo}"{marca}>{rotulo}</a>')
+    return "\n      ".join(itens)
+
+
+def preencher(modelo, valores):
+    def troca(m):
+        chave = m.group(1)
+        if chave not in valores:
+            sys.exit(f"marcador {{{{{chave}}}}} sem valor")
+        return valores[chave]
+    return re.sub(r"\{\{(\w+)\}\}", troca, modelo)
+
+
+def escrever_pagina(idioma, arquivo, titulo, descricao, corpo, extras):
+    cfg = IDIOMAS[idioma]
+    outro = IDIOMAS[cfg["outro"]]
+    raiz = "../" if cfg["pasta"] else ""
+    caminho = "" if arquivo == "index.html" else arquivo
+    base = (RAIZ / "templates" / "base.html").read_text(encoding="utf-8")
+
+    valores = {
+        "lang": cfg["html_lang"],
+        "og_locale": cfg["og_locale"],
+        "title": html.escape(titulo),
+        "description": html.escape(descricao),
+        "canonical": DOMINIO + cfg["pasta"] + caminho,
+        "url_en": DOMINIO + caminho,
+        "url_pt": DOMINIO + "pt/" + caminho,
+        "dominio": DOMINIO,
+        "root": raiz,
+        "pular": cfg["pular"],
+        "menu": menu(idioma, arquivo),
+        "outro_href": ("../" if cfg["pasta"] else "pt/") + arquivo,
+        "outro_lang": outro["html_lang"],
+        "outro_rotulo": cfg["rotulo_outro"],
+    }
+    valores.update(extras)
+    valores["body"] = preencher(corpo, valores)
+    destino = SAIDA / cfg["pasta"] / arquivo
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(preencher(base, valores), encoding="utf-8")
+
+
+def gerar(doc):
+    if SAIDA.exists():
+        shutil.rmtree(SAIDA)
+    shutil.copytree(RAIZ / "static", SAIDA / "assets")
+    copiar_imagens(doc)
+    shutil.copy2(RAIZ / "CNAME", SAIDA / "CNAME")
+
+    for idioma, cfg in IDIOMAS.items():
+        lancamentos, ultimo = gerar_lancamentos(doc, idioma)
+        extras = {
+            "ultimo_nome": html.escape(ultimo["nome"]),
+            "ultimo_data": ultimo["data"],
+            "ultimo_ancora": ultimo["ancora"],
+        }
+
+        for arquivo, textos in PAGINAS.items():
+            corpo = (RAIZ / "templates" / idioma / arquivo).read_text(encoding="utf-8")
+            escrever_pagina(idioma, arquivo, *textos[idioma], corpo, extras)
+
+        modelo = (RAIZ / "templates" / idioma / "releases.html").read_text(encoding="utf-8")
+        for i, (arquivo, textos) in enumerate(PAGINAS_REL.items()):
+            intro, blocos = lancamentos[arquivo]
+            escrever_pagina(idioma, arquivo, *textos[idioma], modelo, {
+                **extras,
+                "abas": abas_lancamentos(idioma, arquivo),
+                "secao_titulo": cfg["secoes_rel"][i],
+                "secao_intro": intro,
+                "secao_blocos": blocos,
+                "fonte_rel": cfg["fonte_rel"],
+                "repo_doc": cfg["repo_doc"],
+                "rel_link": f"https://github.com/hexagonix/Doc/blob/main/Hexagonix/REL.{idioma}.md",
+            })
+
+
+def main():
+    args = argparse.ArgumentParser(description="Gera o site do Hexagonix em dist/")
+    args.add_argument("--doc", help="caminho para uma cópia do repositório Doc")
+    args.add_argument("--atualizar", action="store_true", help="atualiza a cópia em .cache/Doc")
+    opcoes = args.parse_args()
+
+    doc = obter_doc(opcoes.doc, opcoes.atualizar)
+    gerar(doc)
+    print(f"Site gerado em {SAIDA}")
+
+
+if __name__ == "__main__":
+    main()

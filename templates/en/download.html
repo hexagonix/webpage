@@ -1,0 +1,71 @@
+  <main id="conteudo">
+    <div class="largura">
+      <div class="texto">
+        <h1>Download and install</h1>
+        <p class="lead">Hexagonix can run in a virtual machine or be written to a disk for a real machine.</p>
+        <p>The latest stable release is <strong>{{ultimo_nome}}</strong>, released on {{ultimo_data}}. It is on the <a href="https://github.com/hexagonix/hexagonix/releases/latest">releases page</a>, as two disk images:</p>
+        <table>
+          <tr><th><code>hexagonix.img</code></th><td>For QEMU and for writing to a hard disk, SSD or USB drive.</td></tr>
+          <tr><th><code>hexagonix.vdi</code></th><td>For VirtualBox and other hypervisors. It cannot be written to a disk.</td></tr>
+        </table>
+        <p>Images on the main branch of the <a href="https://github.com/hexagonix/hexagonix">repository</a> are always development builds, like FreeBSD's CURRENT. For a stable release, use the releases page and skip names with <code>-dev</code>, <code>beta</code> or <code>CURRENT</code>.</p>
+      </div>
+
+      <h2>Requirements</h2>
+      <section class="item">
+        <img src="{{root}}assets/illustrations/cpu.svg" alt="" width="150" height="120">
+        <div class="texto">
+          <h3>Processor</h3>
+          <p>Pentium III with SSE and MMX, or newer. Recommended: Pentium D or newer.</p>
+        </div>
+      </section>
+      <section class="item">
+        <img src="{{root}}assets/illustrations/ram.svg" alt="" width="150" height="120">
+        <div class="texto">
+          <h3>Memory</h3>
+          <p>At least 32 MB, because the kernel keeps 16 MB for itself and needs at least 16 MB more for programs. Recommended: 50 MB.</p>
+        </div>
+      </section>
+      <section class="item">
+        <img src="{{root}}assets/illustrations/disk.svg" alt="" width="150" height="120">
+        <div class="texto">
+          <h3>Disk</h3>
+          <p>An IDE or SATA disk with at least 50 MB, or a USB drive. The system boots through the BIOS or UEFI legacy mode, and Secure Boot is not supported.</p>
+        </div>
+      </section>
+      <section class="item">
+        <img src="{{root}}assets/illustrations/monitor.svg" alt="" width="150" height="120">
+        <div class="texto">
+          <h3>Video and peripherals</h3>
+          <p>A color VGA card with 2 MB of video memory, a PS/2 or USB keyboard and, optionally, a PS/2 or USB mouse.</p>
+        </div>
+      </section>
+
+      <div class="texto">
+        <h2>Running in QEMU</h2>
+        <p>Install QEMU from your system's package manager, or download it from <a href="https://www.qemu.org/download/">qemu.org</a> for Windows and macOS.</p>
+<pre><code><span class="s"># Debian, Ubuntu and derivatives</span>
+<span class="p">$</span> sudo apt install qemu-system-x86
+<span class="s"># Fedora</span>
+<span class="p">$</span> sudo dnf install qemu-system-x86
+<span class="s"># FreeBSD</span>
+<span class="p">#</span> pkg install qemu</code></pre>
+        <p>Then start the virtual machine with the downloaded image:</p>
+<pre><code><span class="p">$</span> qemu-system-i386 -hda hexagonix.img -m 32 -enable-kvm -serial file:Serial.txt</code></pre>
+        <p>KVM is only available on Linux, so drop <code>-enable-kvm</code> on FreeBSD and macOS. Without it the system runs slower, and VirtualBox can be an alternative. The <code>-serial</code> option is optional and writes the debug output of the kernel and applications to <code>Serial.txt</code>.</p>
+
+        <h2>Running in VirtualBox</h2>
+        <p>Create a 32-bit "Other/Unknown" virtual machine with at least 32 MB of memory, and use <code>hexagonix.vdi</code> as its disk.</p>
+
+        <h2>Installing on a real machine</h2>
+        <p>Write <code>hexagonix.img</code> to the target disk or USB drive. On Linux, BSD and macOS:</p>
+<pre><code><span class="p">#</span> dd if=hexagonix.img of=/dev/<span class="s">DEVICE</span></code></pre>
+        <p class="aviso">Everything on the device will be erased. Check the path before writing: on Linux it is usually something like <code>/dev/sdb</code>, and on macOS, <code>/dev/rdisk1</code>.</p>
+        <p>Recent releases have not been tested much on real machines. If something goes wrong, <a href="https://github.com/hexagonix/Distro/issues">report it</a> with the machine model, processor, memory, video card and the device used for the install.</p>
+
+        <h2>First login</h2>
+        <p>Log in as <code>root</code> with password <code>root</code>, or as <code>jack</code> with password <code>jack</code>. New users can be created by <code>root</code> with <code>adduser</code>. Do not remove the <code>root</code> user, as that can leave the system unusable.</p>
+        <p>The full guide is in the <a href="https://github.com/hexagonix/Doc/blob/main/Hexagonix/README.en.md">documentation</a>.</p>
+      </div>
+    </div>
+  </main>

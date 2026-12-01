@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="14" y="46" width="172" height="78" rx="8" fill="#111A38" stroke="#FF8A1F" stroke-width="4"/>
+  <g fill="#0A1024" stroke="#8E9AC0" stroke-width="2.5">
+    <rect x="28" y="58" width="16" height="14" rx="2"/><rect x="50" y="58" width="16" height="14" rx="2"/><rect x="72" y="58" width="16" height="14" rx="2"/><rect x="94" y="58" width="16" height="14" rx="2"/><rect x="116" y="58" width="16" height="14" rx="2"/><rect x="138" y="58" width="16" height="14" rx="2"/><rect x="160" y="58" width="14" height="14" rx="2"/>
+    <rect x="34" y="78" width="16" height="14" rx="2"/><rect x="56" y="78" width="16" height="14" rx="2"/><rect x="78" y="78" width="16" height="14" rx="2"/><rect x="100" y="78" width="16" height="14" rx="2"/><rect x="122" y="78" width="16" height="14" rx="2"/><rect x="144" y="78" width="30" height="14" rx="2"/>
+  </g>
+  <rect x="56" y="98" width="88" height="14" rx="2" fill="#0A1024" stroke="#FF8A1F" stroke-width="3"/>
+  <path d="M100 46V30q0-12 12-12h30" stroke="#8E9AC0" stroke-width="3"/>
+</svg>

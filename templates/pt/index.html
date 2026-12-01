@@ -1,0 +1,51 @@
+  <div class="ceu">
+    <div class="largura">
+      <img class="logo" src="{{root}}assets/img/planet.svg" alt="" width="150" height="150">
+      <div>
+        <h1>Hexagon<span class="ix">ix</span></h1>
+        <p class="prompt">root@Hexagonix:~#<span class="cursor" aria-hidden="true"></span></p>
+      </div>
+    </div>
+  </div>
+
+  <main id="conteudo">
+    <div class="largura colunas">
+      <div>
+        <p class="lead">O Hexagonix é um sistema operacional Unix-like de 32 bits, escrito do zero em Assembly x86 para a arquitetura PC.</p>
+        <p>Ele roda sobre o Hexagon, um kernel monolítico simples e leve, com multitarefa preemptiva, sistema de arquivos virtual, usuários e permissões. O sistema inclui o carregador de inicialização HBoot, shells, utilitários no estilo Unix, aplicativos com interface gráfica e as bibliotecas usadas para escrever todos eles. Tudo é distribuído sob a licença BSD-3-Clause.</p>
+        <p>O projeto não pretende ser um sistema de produção. A ideia é ter um sistema simples, bem documentado e com interfaces fáceis de entender, que sirva para estudar como um sistema operacional funciona por dentro.</p>
+
+        <figure>
+          <img class="pixel" src="{{root}}assets/img/screens/screen-04.png" alt="Shell do Hexagonix listando arquivos e executando o cowsay" width="800" height="600">
+          <figcaption>O shell padrão do Hexagonix 1.0. Mais imagens na <a href="gallery.html">galeria</a>.</figcaption>
+        </figure>
+
+        <p>Para conhecer a história e os componentes do sistema, veja <a href="about.html">Sobre</a>. Os detalhes técnicos estão em <a href="features.html">Características</a>, e o passo a passo para rodar o sistema está em <a href="download.html">Download</a>.</p>
+      </div>
+
+      <aside class="lateral">
+        <section>
+          <h2>versão atual</h2>
+          <p class="versao-atual">{{ultimo_nome}}</p>
+          <p>Lançado em {{ultimo_data}}.<br>
+          <a href="https://github.com/hexagonix/hexagonix/releases/latest">Baixar</a> · <a href="releases.html#{{ultimo_ancora}}">O que mudou</a></p>
+        </section>
+        <section>
+          <h2>requisitos</h2>
+          <ul>
+            <li>Pentium III ou mais recente</li>
+            <li>32 MB de memória</li>
+            <li>BIOS ou modo legado do UEFI</li>
+          </ul>
+        </section>
+        <section>
+          <h2>projeto</h2>
+          <ul>
+            <li><a href="https://github.com/hexagonix/src">Código-fonte</a></li>
+            <li><a href="https://github.com/hexagonix/Doc">Documentação</a></li>
+            <li><a href="https://github.com/hexagonix/Distro/issues">Reportar um erro</a></li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </main>
