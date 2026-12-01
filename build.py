@@ -40,6 +40,7 @@ IDIOMAS = {
             ("releases.html", "Releases"),
             ("gallery.html", "Gallery"),
             ("download.html", "Download"),
+            ("contribute.html", "Contribute"),
         ],
         "meses": ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
                   "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -72,6 +73,7 @@ IDIOMAS = {
             ("releases.html", "Lançamentos"),
             ("gallery.html", "Galeria"),
             ("download.html", "Download"),
+            ("contribute.html", "Contribuir"),
         ],
         "meses": ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.",
                   "jul.", "ago.", "set.", "out.", "nov.", "dez."],
@@ -111,6 +113,10 @@ PAGINAS = {
     "gallery.html": {
         "en": ("Gallery · Hexagonix", "Screenshots of Hexagonix running in a virtual machine."),
         "pt": ("Galeria · Hexagonix", "Capturas de tela do Hexagonix em execução."),
+    },
+    "contribute.html": {
+        "en": ("Contribute · Hexagonix", "How to contribute to Hexagonix: references, testing, the use of AI and what is not accepted."),
+        "pt": ("Contribuir · Hexagonix", "Como contribuir com o Hexagonix: referências, testes, uso de IA e o que não é aceito."),
     },
     "download.html": {
         "en": ("Download · Hexagonix", "Get Hexagonix and run it in QEMU, VirtualBox or on a real machine."),
@@ -153,7 +159,13 @@ def obter_doc(caminho, atualizar):
     return doc
 
 
-# Markdown do REL.md, só o subconjunto que ele usa
+# Markdown do Doc, só o subconjunto que REL.md e CONTRIBUTING.md usam
+
+def link_doc(destino):
+    if re.match(r"^([a-z]+:|#)", destino):
+        return destino
+    return "https://github.com/hexagonix/Doc/blob/main/" + destino
+
 
 def inline(texto):
     texto = html.escape(texto, quote=False)
@@ -167,7 +179,7 @@ def inline(texto):
     texto = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", texto)
     texto = re.sub(r"(?<![\w*])\*([^*\s][^*]*)\*(?![\w*])", r"<em>\1</em>", texto)
     texto = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)",
-                   lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', texto)
+                   lambda m: f'<a href="{link_doc(m.group(2))}">{m.group(1)}</a>', texto)
     return re.sub(r"\x00(\d+)\x00", lambda m: f"<code>{codigos[int(m.group(1))]}</code>", texto)
 
 
@@ -189,9 +201,28 @@ def markdown(linhas):
             pilha.pop()
             saida.append("</li></ul>")
 
+    codigo = None
     for linha in linhas:
+        if linha.startswith("```"):
+            fechar_paragrafo()
+            fechar_listas()
+            if codigo is None:
+                codigo = []
+            else:
+                saida.append("<pre><code>" + html.escape("\n".join(codigo), quote=False) + "</code></pre>")
+                codigo = None
+            continue
+        if codigo is not None:
+            codigo.append(linha)
+            continue
         if not linha.strip():
             fechar_paragrafo()
+            continue
+        if linha.startswith("### "):
+            fechar_paragrafo()
+            fechar_listas()
+            titulo = linha[4:].strip()
+            saida.append(f'<h2 id="{ancora(titulo)}">{inline(titulo)}</h2>')
             continue
         item = LISTA.match(linha)
         if item:
@@ -423,6 +454,21 @@ def gerar_contribuidores(doc):
     return '<div class="pessoas">\n' + "\n".join(cartoes) + "\n</div>"
 
 
+# Página Contribuir, a partir do CONTRIBUTING.md do Doc
+
+SECOES_CONTRIBUIR = {"en": "## :uk: English", "pt": "## :brazil: Português (Brasil)"}
+
+
+def gerar_contribuir(doc, idioma):
+    texto = (doc / "CONTRIBUTING.md").read_text(encoding="utf-8")
+    if SECOES_CONTRIBUIR[idioma] not in texto:
+        sys.exit(f"CONTRIBUTING.md sem a seção {SECOES_CONTRIBUIR[idioma]}")
+    secao = texto.split(SECOES_CONTRIBUIR[idioma], 1)[1]
+    secao = secao.split("</table>", 1)[1].split("<!-- Vai funcionar como <hr> -->", 1)[0]
+    linhas = [l for l in secao.splitlines() if not RUIDO.match(l)]
+    return markdown(linhas)
+
+
 # Tamanho das imagens do lançamento mais recente, pela API do GitHub
 
 def tamanhos_imagens():
@@ -548,6 +594,7 @@ def gerar(doc):
             "ultimo_resumo": ultimo["resumo"],
             "tamanho_img": tamanhos.get("hexagonix.img", ""),
             "tamanho_vdi": tamanhos.get("hexagonix.vdi", ""),
+            "contribuir": gerar_contribuir(doc, idioma),
             "contribuidores": contribuidores.replace("{{root}}", "../" if cfg["pasta"] else ""),
         }
 

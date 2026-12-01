@@ -1113,3 +1113,13 @@ details.versao .selos a {
   font-weight: 400;
   opacity: 0.75;
 }
+
+/* Página Contribuir, gerada do CONTRIBUTING.md */
+
+.contribuir h2 {
+  margin-top: 44px;
+}
+
+.contribuir pre {
+  font-size: 13px;
+}
