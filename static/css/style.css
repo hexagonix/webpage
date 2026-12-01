@@ -1102,3 +1102,14 @@ details.versao .selos a {
   margin: 0;
   font: 14px var(--mono);
 }
+
+.ficha.imagens .botao {
+  margin-top: 14px;
+  padding: 8px 16px;
+  font-size: 15px;
+}
+
+.ficha.imagens .tamanho {
+  font-weight: 400;
+  opacity: 0.75;
+}

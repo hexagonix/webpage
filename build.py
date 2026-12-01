@@ -6,6 +6,7 @@
 
 import argparse
 import html
+import json
 import re
 import shutil
 import subprocess
@@ -422,6 +423,18 @@ def gerar_contribuidores(doc):
     return '<div class="pessoas">\n' + "\n".join(cartoes) + "\n</div>"
 
 
+# Tamanho das imagens do lançamento mais recente, pela API do GitHub
+
+def tamanhos_imagens():
+    url = "https://api.github.com/repos/hexagonix/hexagonix/releases/latest"
+    try:
+        with urllib.request.urlopen(url, timeout=15) as resposta:
+            arquivos = json.load(resposta)["assets"]
+    except (OSError, ValueError, KeyError):
+        return {}
+    return {a["name"]: f"{max(1, round(a['size'] / 1048576))} MB" for a in arquivos}
+
+
 # Imagens derivadas do Doc
 
 def copiar_imagens(doc):
@@ -522,6 +535,7 @@ def gerar(doc):
     shutil.copytree(RAIZ / "static", SAIDA / "assets")
     copiar_imagens(doc)
     contribuidores = gerar_contribuidores(doc)
+    tamanhos = tamanhos_imagens()
     shutil.copy2(RAIZ / "CNAME", SAIDA / "CNAME")
 
     for idioma, cfg in IDIOMAS.items():
@@ -532,6 +546,8 @@ def gerar(doc):
             "ultimo_ancora": ultimo["ancora"],
             "ultimo_componentes": ultimo["componentes"],
             "ultimo_resumo": ultimo["resumo"],
+            "tamanho_img": tamanhos.get("hexagonix.img", ""),
+            "tamanho_vdi": tamanhos.get("hexagonix.vdi", ""),
             "contribuidores": contribuidores.replace("{{root}}", "../" if cfg["pasta"] else ""),
         }
 
