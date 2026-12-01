@@ -987,3 +987,34 @@ details.versao .selos a {
 .cadeia.sobre {
   margin: 8px 0 24px;
 }
+
+/* Ficha técnica em Características */
+
+.ficha {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px 28px;
+  margin: 28px 0 40px;
+  padding: 26px 28px;
+  background: #0D1530;
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+}
+
+.ficha dt {
+  font: 12.5px var(--mono);
+  color: var(--apagado);
+}
+
+.ficha dd {
+  margin: 2px 0 0;
+  font: 500 19px var(--titulo);
+  color: var(--texto);
+}
+
+@media (max-width: 600px) {
+  .ficha {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 20px;
+  }
+}
