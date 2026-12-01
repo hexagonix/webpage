@@ -11,3 +11,8 @@
       <p class="fonte">{{fonte_rel}} <a href="{{rel_link}}">{{repo_doc}}</a>.</p>
     </div>
   </main>
+  <script>
+    // Abre a versão indicada no endereço, como em releases.html#hexagonix-1-0
+    var alvo = location.hash && document.getElementById(location.hash.slice(1));
+    if (alvo && alvo.tagName === "DETAILS") alvo.open = true;
+  </script>

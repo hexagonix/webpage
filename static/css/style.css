@@ -290,7 +290,7 @@ pre .s {
   color: var(--texto);
 }
 
-/* Blocos da página inicial */
+/* Blocos da página inicial e diagrama de Sobre */
 
 .bloco {
   padding: 64px 0;
@@ -590,7 +590,7 @@ td {
   border-top: 2px solid var(--laranja);
 }
 
-/* Componentes e inspirações em Sobre */
+/* Componentes da página inicial e inspirações em Sobre */
 
 .camadas {
   display: grid;

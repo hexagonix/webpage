@@ -1,14 +1,8 @@
 #!/usr/bin/env python3
+# Gera o site do Hexagonix em dist/ a partir do repositório Doc.
+# Sem --doc, clona o ramo main do Doc em .cache/Doc.
 #
-# Gera o site do Hexagonix em dist/, usando o repositório Doc como fonte
-# das imagens e do histórico de lançamentos.
-#
-# Uso: python3 build.py [--doc CAMINHO] [--atualizar]
-#
-# Sem --doc, clona o hexagonix/Doc (ramo main) em .cache/Doc.
-#
-# Copyright (c) 2015-2026 Felipe Miguel Nery Lunkes
-# Licenciado sob BSD-3-Clause.
+# Copyright (c) 2015-2026 Felipe Miguel Nery Lunkes, BSD-3-Clause
 
 import argparse
 import html
@@ -301,7 +295,7 @@ def ancora(texto):
     return re.sub(r"[^a-z0-9]+", "-", texto).strip("-")
 
 
-def render_bloco(bloco, gemeo, idioma, nivel=0, aberto=False):
+def render_bloco(bloco, gemeo, idioma, nivel=0):
     # As datas vêm do bloco em português, que usa sempre dia/mês/ano
     meta, linhas = metadados(bloco)
     meta_pt, _ = metadados(gemeo)
@@ -324,8 +318,7 @@ def render_bloco(bloco, gemeo, idioma, nivel=0, aberto=False):
                        for f, g in zip(bloco.filhos, gemeo.filhos))
 
     classe = "versao" if nivel == 0 else "versao sub"
-    atributo = " open" if aberto else ""
-    return (f'<details class="{classe}" id="{ancora(titulo)}"{atributo}>\n'
+    return (f'<details class="{classe}" id="{ancora(titulo)}">\n'
             f'<summary><span class="nome">{html.escape(titulo)}</span>'
             + (f'<span class="selos">{"".join(selos)}</span>' if selos else "")
             + "</summary>\n"
@@ -351,8 +344,7 @@ def gerar_lancamentos(doc, idioma):
         secao, gemeo = rel[i], rel_pt[i]
         intro = markdown(secao.linhas)
         pares = blocos_da_secao(secao, gemeo, idioma)
-        blocos = "\n".join(render_bloco(b, g, idioma, aberto=(i == 0 and n == 0))
-                           for n, (b, g) in enumerate(pares))
+        blocos = "\n".join(render_bloco(b, g, idioma) for b, g in pares)
         paginas[nome] = (intro, blocos)
 
     # Versão mais recente, para a página inicial
