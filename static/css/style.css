@@ -1055,3 +1055,50 @@ details.versao .selos a {
     grid-template-columns: 1fr;
   }
 }
+
+/* Contribuidores, gerados a partir do CREDITS do Doc */
+
+.pessoas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.pessoa {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  background: #0D1530;
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+  padding: 20px;
+}
+
+.pessoa img,
+.pessoa .sem-foto {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 2px solid var(--laranja);
+  background: var(--fundo-3);
+}
+
+.pessoa h3 {
+  margin: 2px 0 8px;
+  font-size: 19px;
+}
+
+.pessoa .etiquetas {
+  margin: 0 0 10px;
+}
+
+.pessoa .etiquetas li {
+  border-radius: 4px;
+}
+
+.pessoa p {
+  margin: 0;
+  font: 14px var(--mono);
+}

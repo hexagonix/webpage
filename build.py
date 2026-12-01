@@ -10,6 +10,7 @@ import re
 import shutil
 import subprocess
 import sys
+import urllib.request
 from pathlib import Path
 
 from PIL import Image
@@ -366,6 +367,61 @@ def gerar_lancamentos(doc, idioma):
     return paginas, ultimo
 
 
+# Contribuidores, a partir do CREDITS do Doc (campos N, E, W e D)
+
+ROTULOS_SITE = {"github.com": "GitHub", "linkedin.com": "LinkedIn", "twitter.com": "Twitter", "x.com": "X"}
+
+
+def ler_creditos(doc):
+    pessoas = []
+    for linha in (doc / "CREDITS").read_text(encoding="utf-8").splitlines():
+        m = re.match(r"^([NEWD]):\s*(.*)$", linha)
+        if not m:
+            continue
+        campo, valor = m.groups()
+        if campo == "N":
+            pessoas.append({"nome": valor.strip(), "sites": [], "descricao": []})
+        elif pessoas and campo in "WD":
+            chave = "sites" if campo == "W" else "descricao"
+            pessoas[-1][chave] += [v.strip() for v in valor.split(";") if v.strip()]
+    return pessoas
+
+
+def rotulo_site(url):
+    dominio = re.sub(r"^https?://(www\.)?", "", url).split("/")[0]
+    return ROTULOS_SITE.get(dominio, dominio)
+
+
+def baixar_avatar(pessoa, destino):
+    # A foto vem do GitHub listado em W. Sem rede ou sem GitHub, fica sem foto.
+    github = next((s for s in pessoa["sites"] if "github.com/" in s), None)
+    if not github:
+        return None
+    usuario = github.rstrip("/").split("/")[-1]
+    arquivo = destino / f"{usuario}.png"
+    try:
+        with urllib.request.urlopen(f"https://github.com/{usuario}.png?size=160", timeout=15) as resposta:
+            arquivo.write_bytes(resposta.read())
+    except OSError:
+        return None
+    return arquivo.name
+
+
+def gerar_contribuidores(doc):
+    destino = SAIDA / "assets" / "img" / "pessoas"
+    destino.mkdir(parents=True, exist_ok=True)
+    cartoes = []
+    for pessoa in ler_creditos(doc):
+        avatar = baixar_avatar(pessoa, destino)
+        foto = (f'<img src="{{{{root}}}}assets/img/pessoas/{avatar}" alt="" width="72" height="72">'
+                if avatar else '<span class="sem-foto"></span>')
+        etiquetas = "".join(f"<li>{html.escape(d)}</li>" for d in pessoa["descricao"])
+        links = " · ".join(f'<a href="{html.escape(s)}">{rotulo_site(s)}</a>' for s in pessoa["sites"])
+        cartoes.append(f'<article class="pessoa">{foto}<div><h3>{html.escape(pessoa["nome"])}</h3>'
+                       f'<ul class="etiquetas">{etiquetas}</ul><p>{links}</p></div></article>')
+    return '<div class="pessoas">\n' + "\n".join(cartoes) + "\n</div>"
+
+
 # Imagens derivadas do Doc
 
 def copiar_imagens(doc):
@@ -465,6 +521,7 @@ def gerar(doc):
         shutil.rmtree(SAIDA)
     shutil.copytree(RAIZ / "static", SAIDA / "assets")
     copiar_imagens(doc)
+    contribuidores = gerar_contribuidores(doc)
     shutil.copy2(RAIZ / "CNAME", SAIDA / "CNAME")
 
     for idioma, cfg in IDIOMAS.items():
@@ -475,6 +532,7 @@ def gerar(doc):
             "ultimo_ancora": ultimo["ancora"],
             "ultimo_componentes": ultimo["componentes"],
             "ultimo_resumo": ultimo["resumo"],
+            "contribuidores": contribuidores.replace("{{root}}", "../" if cfg["pasta"] else ""),
         }
 
         for arquivo, textos in PAGINAS.items():
