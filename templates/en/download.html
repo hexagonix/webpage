@@ -4,10 +4,18 @@
         <h1>Download and install</h1>
         <p class="lead">Hexagonix can run in a virtual machine or be written to a disk for a real machine.</p>
         <p>The latest stable release is <strong>{{ultimo_nome}}</strong>, released on {{ultimo_data}}. It is on the <a href="https://github.com/hexagonix/hexagonix/releases/latest">releases page</a>, as two disk images:</p>
-        <table>
-          <tr><th><code>hexagonix.img</code></th><td>For QEMU and for writing to a hard disk, SSD or USB drive.</td></tr>
-          <tr><th><code>hexagonix.vdi</code></th><td>For VirtualBox and other hypervisors. It cannot be written to a disk.</td></tr>
-        </table>
+        <dl class="ficha imagens">
+          <div>
+            <img src="{{root}}assets/illustrations/disk.svg" alt="" width="64" height="51">
+            <dt><code>hexagonix.img</code><span>QEMU and real machines</span></dt>
+            <dd>For QEMU and for writing to a hard disk, SSD or USB drive.</dd>
+          </div>
+          <div>
+            <img src="{{root}}assets/illustrations/monitor.svg" alt="" width="64" height="51">
+            <dt><code>hexagonix.vdi</code><span>VirtualBox and others</span></dt>
+            <dd>For VirtualBox and other hypervisors. It cannot be written to a disk.</dd>
+          </div>
+        </dl>
         <p>Images on the main branch of the <a href="https://github.com/hexagonix/hexagonix">repository</a> are always development builds, like FreeBSD's CURRENT. For a stable release, use the releases page and skip names with <code>-dev</code>, <code>beta</code> or <code>CURRENT</code>.</p>
       </div>
 

@@ -4,10 +4,18 @@
         <h1>Download e instalação</h1>
         <p class="lead">O Hexagonix pode rodar em uma máquina virtual ou ser gravado em um disco para uma máquina real.</p>
         <p>A versão estável mais recente é o <strong>{{ultimo_nome}}</strong>, lançado em {{ultimo_data}}. Ela está na <a href="https://github.com/hexagonix/hexagonix/releases/latest">página de lançamentos</a>, em duas imagens de disco:</p>
-        <table>
-          <tr><th><code>hexagonix.img</code></th><td>Para o QEMU e para gravar em disco rígido, SSD ou pendrive.</td></tr>
-          <tr><th><code>hexagonix.vdi</code></th><td>Para o VirtualBox e outros virtualizadores. Não serve para gravar em disco.</td></tr>
-        </table>
+        <dl class="ficha imagens">
+          <div>
+            <img src="{{root}}assets/illustrations/disk.svg" alt="" width="64" height="51">
+            <dt><code>hexagonix.img</code><span>QEMU e máquinas reais</span></dt>
+            <dd>Para o QEMU e para gravar em disco rígido, SSD ou pendrive.</dd>
+          </div>
+          <div>
+            <img src="{{root}}assets/illustrations/monitor.svg" alt="" width="64" height="51">
+            <dt><code>hexagonix.vdi</code><span>VirtualBox e outros</span></dt>
+            <dd>Para o VirtualBox e outros virtualizadores. Não serve para gravar em disco.</dd>
+          </div>
+        </dl>
         <p>As imagens no ramo principal do <a href="https://github.com/hexagonix/hexagonix">repositório</a> são sempre de desenvolvimento, como o CURRENT do FreeBSD. Para uma versão estável, use a página de lançamentos e evite nomes com <code>-dev</code>, <code>beta</code> ou <code>CURRENT</code>.</p>
       </div>
 
