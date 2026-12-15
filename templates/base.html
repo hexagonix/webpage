@@ -7,10 +7,11 @@
   <meta name="description" content="{{description}}">
   <meta name="theme-color" content="#0A1024">
   <script>
-    // Na primeira visita, abre em português se o navegador preferir. Uma escolha feita no seletor de idioma prevalece.
+    // Abre em português quando a escolha feita no seletor de idioma foi o português ou, sem escolha, quando o navegador prefere
     try {
-      if (document.documentElement.lang === "en" && !localStorage.getItem("hx-idioma") &&
-          /^pt\b/i.test((navigator.languages || [navigator.language])[0] || "")) {
+      var escolha = localStorage.getItem("hx-idioma");
+      var preferido = escolha || (navigator.languages || [navigator.language])[0] || "";
+      if (document.documentElement.lang === "en" && /^pt\b/i.test(preferido)) {
         location.replace("pt/" + (location.pathname.split("/").pop() || "index.html") + location.hash);
       }
     } catch (e) {}
